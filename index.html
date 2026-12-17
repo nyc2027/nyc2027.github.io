@@ -122,6 +122,22 @@
     font-variant-numeric: tabular-nums;
   }
   .range b { color: #fff; font-weight: 600; }
+  .mh-title { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+  .mh-title h1 { margin: 0; }
+  .mh-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 0 11px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, .14);
+    color: #fff;
+    text-decoration: none;
+    font: 600 12px/1 var(--f-body);
+    white-space: nowrap;
+  }
+  .mh-link:hover { background: rgba(255, 255, 255, .24); }
+  .mh-link:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
   /* ---------- 날짜 탭 (가로 스크롤) ---------- */
   .tabs {
@@ -812,7 +828,7 @@
   <header class="masthead">
     <div>
       <p class="eyebrow"><i></i>Winter Solo Trip</p>
-      <h1>New York</h1>
+      <div class="mh-title"><h1>New York</h1><a class="mh-link" href="checklist.html">체크리스트</a></div>
     </div>
     <p class="range"><b>2026.12.27</b><br>→ 2027.01.02</p>
   </header>

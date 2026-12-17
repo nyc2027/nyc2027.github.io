@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1f3a5f" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#13243b" media="(prefers-color-scheme: dark)">
+<title>뉴욕 여행 체크리스트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+  :root {
+    --band: #1f3a5f;
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --surface-2: #e8edf3;
+    --ink: #13213a;
+    --muted: #5b697d;
+    --line: #d8dfe8;
+    --red: #c0392b;
+    --shadow: 0 1px 2px rgba(15, 30, 55, .06), 0 6px 20px rgba(15, 30, 55, .09);
+    --f-head: "Space Grotesk", "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+    --f-body: "Inter", "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --band: #13243b;
+      --bg: #0c1420;
+      --surface: #152234;
+      --surface-2: #1b2b40;
+      --ink: #e6ecf4;
+      --muted: #95a5ba;
+      --line: #27394f;
+      --red: #ff8576;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .35);
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  * { min-width: 0; }
+  html { scroll-padding-top: 16px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 15.5px/1.55 var(--f-body);
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+    overflow-x: clip;
+  }
+  .in { max-width: 1180px; margin: 0 auto; }
+  .gut {
+    padding-left: max(16px, 4vw, env(safe-area-inset-left));
+    padding-right: max(16px, 4vw, env(safe-area-inset-right));
+  }
+
+  /* ---------- 헤더 (지도 페이지와 같은 밤하늘 띠) ---------- */
+  .masthead {
+    position: relative;
+    overflow: hidden;
+    padding-top: calc(env(safe-area-inset-top) + 18px);
+    padding-bottom: 22px;
+    background: var(--band);
+    color: #fff;
+  }
+  .masthead::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(rgba(255, 255, 255, .18) 1px, transparent 1.6px),
+      radial-gradient(rgba(255, 255, 255, .09) 1px, transparent 1.6px);
+    background-size: 22px 22px, 13px 13px;
+    background-position: 0 0, 7px 9px;
+    -webkit-mask-image: linear-gradient(100deg, transparent 35%, #000 95%);
+    mask-image: linear-gradient(100deg, transparent 35%, #000 95%);
+  }
+  .masthead > * { position: relative; }
+  .top { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 20px; flex-wrap: wrap; }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 34px;
+    padding: 0 12px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, .12);
+    color: #fff;
+    text-decoration: none;
+    font: 600 13px/1 var(--f-body);
+  }
+  .back:hover { background: rgba(255, 255, 255, .2); }
+  .back:focus-visible, .chips a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .masthead h1 { margin: 12px 0 6px; font: 700 clamp(30px, 6vw, 40px)/1.05 var(--f-head); letter-spacing: -.02em; }
+  .trip { margin: 0; font-size: 13.5px; line-height: 1.6; color: rgba(255, 255, 255, .72); font-variant-numeric: tabular-nums; }
+  .dday { margin-left: auto; text-align: right; }
+  .dday b { display: block; font: 700 clamp(48px, 10vw, 80px)/1 var(--f-head); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .dday small { font-size: 13px; color: rgba(255, 255, 255, .72); }
+  .bars { display: grid; gap: 12px 28px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); margin-top: 22px; }
+  .bl { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 6px; font-size: 14px; }
+  .bl b { font: 600 14px/1.4 var(--f-head); font-variant-numeric: tabular-nums; }
+  .tr { height: 10px; border-radius: 99px; background: rgba(255, 255, 255, .2); overflow: hidden; }
+  .tr i { display: block; height: 100%; width: 0; border-radius: inherit; background: #fff; transition: width .3s; }
+  .save { margin: 14px 0 0; font-size: 12.5px; color: rgba(255, 255, 255, .62); }
+
+  /* ---------- 묶음 바로가기 ---------- */
+  .bar2 { padding-block: 10px; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .bar2 .in { display: flex; gap: 10px; align-items: center; }
+  .chips { display: flex; gap: 6px; overflow-x: auto; flex: 1; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chips a {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 38px;
+    padding: 5px 12px 5px 6px;
+    border-radius: 99px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    text-decoration: none;
+    font: 600 13px/1 var(--f-body);
+  }
+  .only {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 13px;
+    border-radius: 99px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    font: 600 13px/1 var(--f-body);
+    cursor: pointer;
+  }
+  .only input { width: 17px; height: 17px; margin: 0; accent-color: var(--band); }
+  .only:focus-within { outline: 2px solid var(--red); outline-offset: 2px; }
+  @media (min-width: 900px) { .bar2 { position: sticky; top: 0; z-index: 2; } }
+
+  /* ---------- 목록 ---------- */
+  main { padding-block: 22px 8px; }
+  .cols { display: grid; gap: 18px; }
+  @media (min-width: 900px) { .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
+  .part { background: var(--surface); border-radius: 16px; box-shadow: var(--shadow); padding: 18px clamp(14px, 3vw, 24px) 22px; }
+  h2 { display: flex; align-items: baseline; gap: 10px; margin: 0; padding-bottom: 10px; border-bottom: 2px solid var(--ink); font: 700 22px/1.2 var(--f-head); }
+  h2 em, h3 em { margin-left: auto; font-style: normal; font-family: var(--f-head); font-variant-numeric: tabular-nums; color: var(--muted); }
+  h2 em { font-size: 15px; font-weight: 600; }
+  section { margin-top: 22px; }
+  h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; font: 700 17px/1.3 var(--f-body); }
+  h3 em { font-size: 13px; font-weight: 600; }
+  section.full h3 em { color: var(--ink); }
+  section.full h3 em::after { content: " 완료"; }
+  .bul {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--c);
+    color: var(--t);
+    font: 700 13.5px/1 var(--f-body);
+  }
+  .bul.sm { width: 24px; height: 24px; font-size: 12px; }
+  .gn { margin: 0 0 8px 38px; font-size: 13.5px; color: var(--muted); }
+  ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  li { border-bottom: 1px solid var(--line); }
+  label.it { display: flex; gap: 12px; align-items: flex-start; min-height: 48px; padding: 11px 6px; border-radius: 8px; cursor: pointer; }
+  label.it:hover { background: var(--surface-2); }
+  label.it input { flex: none; width: 21px; height: 21px; margin: 1px 0 0; accent-color: var(--c); cursor: pointer; }
+  label.it input:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
+  .tx { display: grid; gap: 1px; }
+  .tx b { font-weight: 600; }
+  .tx small { font-size: 13px; line-height: 1.45; color: var(--muted); }
+  li.done .tx b { text-decoration: line-through; text-decoration-thickness: 2px; color: var(--muted); }
+  body.only-left li.done { display: none; }
+  body.only-left section.full ul { border-top: 0; }
+  .no { margin-top: 24px; padding: 13px 15px; border: 2px solid var(--red); border-radius: 12px; }
+  .no b { color: var(--red); }
+  .no p { margin: 4px 0 0; font-size: 14.5px; }
+  footer { padding-block: 18px calc(env(safe-area-inset-bottom) + 28px); color: var(--muted); font-size: 12.5px; }
+  footer p { margin: 0 0 6px; }
+  footer a { color: inherit; }
+  @media (prefers-reduced-motion: reduce) { .tr i { transition: none; } }
+</style>
+</head>
+<body>
+<header class="masthead gut">
+  <div class="in">
+    <a class="back" href="index.html">← 동선 지도</a>
+    <div class="top">
+      <div>
+        <h1>체크리스트</h1>
+        <p class="trip">가는 편 12.27(일) 인천 08:40 → JFK 09:00<br>오는 편 1.2(토) JFK 10:30 → 인천 1.3(일) 16:15</p>
+      </div>
+      <p class="dday"><b id="dd">D-10</b><small id="ddl">출발까지</small></p>
+    </div>
+    <div class="bars">
+      <div><div class="bl"><span>지금 확인할 것</span><b id="p-now"></b></div><div class="tr"><i id="f-now"></i></div></div>
+      <div><div class="bl"><span>짐 싸기</span><b id="p-pack"></b></div><div class="tr"><i id="f-pack"></i></div></div>
+    </div>
+    <p class="save">체크 상태는 이 브라우저에만 저장돼요. 폰과 PC는 따로 체크돼요.</p>
+  </div>
+</header>
+<nav class="bar2 gut" aria-label="묶음 바로가기">
+  <div class="in">
+    <div class="chips" id="links"></div>
+    <label class="only"><input type="checkbox" id="only"> 남은 것만</label>
+  </div>
+</nav>
+<main class="gut">
+  <div class="in cols" id="cols"></div>
+</main>
+<footer class="gut">
+  <div class="in">
+    <p>ESTA 수수료 $40은 2025년 9월 인상분이에요(<a href="https://www.koreatimes.co.kr/foreignaffairs/20250917/us-nearly-doubles-application-fee-for-visa-waiver-program">Korea Times</a>). SNS 기록 제출은 2025년 12월에 제안된 상태예요(<a href="https://www.koreatimes.co.kr/foreignaffairs/20251212/new-esta-social-media-rule-sparks-unease-among-korean-travelers">Korea Times</a>).</p>
+    <p>피터루거 결제 방법은 <a href="https://www.trvlogue.com/en/new-york-peter-luger-review">Trvlogue</a>, 볼드랍 반입 금지 물품은 <a href="https://www.nyc.gov/assets/cecm/downloads/pdf/2025-NYE-prohibited-items-list.pdf">NYC.gov 2025년 목록</a> 기준이에요.</p>
+  </div>
+</footer>
+<script>
+{
+  // 묶음 색은 뉴욕 지하철 노선 색
+  const P = [
+    { id: 'now', name: '지금 확인할 것', groups: [
+      { id: 'docs', b: '입', c: '#ee352e', t: '#fff', name: '서류·입국', items: [
+        ['esta', 'ESTA 승인 확인', '없으면 오늘 신청 · esta.cbp.dhs.gov 공식 사이트만 · $40 · 승인까지 최대 72시간'],
+        ['esta2', 'ESTA 유효기간·여권 번호 확인', '이미 받았다면 지금 여권과 번호가 같은지'],
+        ['pp', '여권 만료일 확인'],
+        ['fl', '대한항공 앱에서 바뀐 시간 확인', '가는 편 08:40 → 09:00 · 오는 편 10:30 → 1/3 16:15'],
+        ['seat', '좌석 지정·온라인 체크인'],
+      ]},
+      { id: 'stay', b: '숙', c: '#b933ad', t: '#fff', name: '숙소 문의', items: [
+        ['ws', '우드사이드: 12/27 11:00 짐 보관', '체크인 전에 맡길 수 있는지'],
+        ['lic1', '비스타 LIC: 12/30 09:15 짐 보관', '체크인 전에 맡길 수 있는지'],
+        ['lic2', '비스타 LIC: 1/2 06:00 체크아웃 방법', '새벽에 키 반납은 어떻게 하는지'],
+      ]},
+      { id: 'tix', b: '표', c: '#ff6319', t: '#fff', name: '티켓·예약', items: [
+        ['moma', '12/27 MoMA 한국어 도슨트 14:00', '예약 확정'],
+        ['knicks', '12/27 닉스 @ MSG 19:00', 'Ticketmaster 앱에 표가 들어왔는지'],
+        ['met', '12/28 메트 한국어 도슨트 10:30', '예약 확정'],
+        ['chicago', '12/28 시카고 19:00', '앰배서더 시어터 · 표 확정'],
+        ['luger', '12/29 피터루거 18:15', '예약 완료 · 2인인지 확인'],
+        ['summit', '12/30 써밋 티켓 10:30으로 변경', '바뀌었는지 확인'],
+        ['night', '12/30 저녁 정하기', '뱅가드 · 블루맨 그룹 · 코미디 셀러'],
+        ['totr', '1/1 탑오브더록 15:30 예약', '노을 시간대는 빨리 매진'],
+      ]},
+      { id: 'move', b: '차', c: '#0039a6', t: '#fff', name: '교통', items: [
+        ['taxi', '한인 콜택시 예약 (12/26까지)', 'JFK → 우드사이드 · 바뀐 도착 시간 09:00 전달'],
+        ['uber', '1/2 06:00 우버 예약', 'Uber Reserve로 미리'],
+      ]},
+      { id: 'money', b: '돈', c: '#00933c', t: '#fff', name: '돈·폰', items: [
+        ['cash', '달러 현금 $400~500 환전', "$1·5·10·20 섞어서 · 피터루거 2인 $250~300 · McSorley's·Nom Wah 현금"],
+        ['block', '카드 해외 결제 차단 해제'],
+        ['tap', '컨택리스 카드 2장 이상', '지하철 개찰구 태그용 · 따로 보관'],
+        ['esim', 'eSIM 또는 로밍 신청'],
+        ['ins', '여행자보험 가입', '미국은 병원비가 아주 비싸요'],
+        ['apps', '앱 설치·로그인', '우버 · 구글맵 · 대한항공 · Ticketmaster · Resy · 시카고·써밋·탑오브더록 티켓'],
+        ['nye', '볼드랍 반입 금지 목록 확인', '12/28~29쯤 NYPD 공식 발표'],
+      ]},
+    ]},
+    { id: 'pack', name: '짐 싸기', groups: [
+      { id: 'pdoc', b: '서', c: '#fccc0a', t: '#13213a', name: '서류·돈 (기내 가방)', items: [
+        ['p-pp', '여권'],
+        ['p-esta', 'ESTA 승인 캡처'],
+        ['p-tk', '전자항공권'],
+        ['p-hotel', '숙소 2곳 예약 확인서'],
+        ['p-shots', '모든 티켓 스크린샷', '데이터가 안 터질 때 대비'],
+        ['p-cash', '달러 현금'],
+        ['p-card', '카드 2장 이상', '따로 보관'],
+        ['p-ins', '여행자보험 증서'],
+      ]},
+      { id: 'elec', b: '전', c: '#6d6e71', t: '#fff', name: '전자기기', items: [
+        ['e-chg', '폰 충전기·케이블'],
+        ['e-multi', '멀티 충전기'],
+        ['e-plug', '돼지코', '미국 A타입 11자 · 110~120V · 220V 전용 드라이기·고데기는 두고 가기'],
+        ['e-bat', '보조배터리 2개', '기내 반입만 · 단자 테이프 · 선반 말고 몸에 지니기'],
+        ['e-ear', '이어폰'],
+      ]},
+      { id: 'wear', b: '옷', c: '#996633', t: '#fff', name: '옷', note: '12월 말 뉴욕은 보통 최고 3~5°C, 최저 -3°C 안팎 · 바람 불면 체감온도가 훨씬 낮아요', items: [
+        ['w-coat', '두꺼운 패딩·롱패딩'],
+        ['w-heat', '히트텍 상·하의 2~3세트'],
+        ['w-knit', '니트·플리스 2~3벌'],
+        ['w-pants', '기모 바지 2~3벌'],
+        ['w-beanie', '비니'],
+        ['w-glove', '터치 장갑'],
+        ['w-neck', '목도리·넥워머'],
+        ['w-sock', '두꺼운 양말'],
+        ['w-shoe', '방수되는 편한 신발', '매일 많이 걸어요'],
+        ['w-pj', '실내복·잠옷'],
+      ]},
+      { id: 'ball', b: '볼', c: '#ee352e', t: '#fff', name: '12/31 볼드랍', note: '가방 반입 금지 · 전부 주머니에 들어가야 해요', items: [
+        ['b-warm', '핫팩 넉넉히', '붙이는 핫팩 + 발 핫팩 · 2~3번 갈 분량'],
+        ['b-layer', '내복 2겹'],
+        ['b-boot', '방한 부츠'],
+        ['b-rain', '방수 겉옷·우비', '우산 반입 금지'],
+        ['b-pouch', '작은 투명 파우치 / 주머니 많은 옷', '백팩·큰 가방·접이식 의자·돗자리·술 금지'],
+        ['b-bar', '에너지바'],
+        ['b-water', '작은 물 한 병', '화장실 없고 재입장 X · 조금만 마시기'],
+        ['b-bat', '보조배터리 + 짧은 케이블'],
+      ]},
+      { id: 'care', b: '약', c: '#6cbe45', t: '#13213a', name: '세면·상비약', items: [
+        ['c-wash', '세면도구', '숙소 어메니티 확인'],
+        ['c-liq', '액체류 100ml 이하로', '기내 반입 규정'],
+        ['c-lip', '립밤·핸드크림', '실내 난방으로 아주 건조해요'],
+        ['c-cold', '감기약'],
+        ['c-pain', '진통제'],
+        ['c-dig', '소화제'],
+        ['c-band', '밴드'],
+        ['c-rx', '개인 복용약', '영문 처방전이 있으면 좋아요'],
+      ]},
+      { id: 'etc', b: '기', c: '#a7a9ac', t: '#13213a', name: '기타', items: [
+        ['x-bag', '접이식 장바구니', "12/30 Trader Joe's"],
+        ['x-room', '캐리어 여유 공간', '기념품·간식 자리'],
+        ['x-cross', '작은 크로스백', '평소 들고 다닐 것'],
+      ]},
+    ], foot: '<div class="no"><b>가져가면 안 되는 것</b><p>육포·소시지처럼 고기가 들어간 음식은 미국 반입 금지예요. 음식을 가져가면 세관 신고서에 표시하세요.</p></div>' },
+  ];
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const KEY = 'nyc-checklist-v1', OKEY = 'nyc-checklist-only';
+  const ALL = P.flatMap(p => p.groups.flatMap(g => g.items.map(i => i[0])));
+
+  let st = {};
+  try { st = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { st = {}; }
+  const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { /* 무시 */ } };
+
+  const sty = g => `--c:${g.c};--t:${g.t}`;
+  $('links').innerHTML = P.flatMap(p => p.groups).map(g =>
+    `<a href="#g-${g.id}" style="${sty(g)}"><span class="bul sm">${esc(g.b)}</span>${esc(g.name.replace(/ \(.*\)$/, ''))}</a>`).join('');
+  $('cols').innerHTML = P.map(p => `<div class="part" id="${p.id}"><h2>${esc(p.name)}<em id="n-${p.id}"></em></h2>${p.groups.map(g =>
+    `<section id="g-${g.id}" style="${sty(g)}"><h3><span class="bul">${esc(g.b)}</span><span>${esc(g.name)}</span><em id="n-g-${g.id}"></em></h3>${g.note ? `<p class="gn">${esc(g.note)}</p>` : ''}<ul>${g.items.map(([id, t, d]) =>
+      `<li id="li-${id}"><label class="it"><input type="checkbox" id="c-${id}"><span class="tx"><b>${esc(t)}</b>${d ? `<small>${esc(d)}</small>` : ''}</span></label></li>`).join('')}</ul></section>`).join('')}${p.foot || ''}</div>`).join('');
+
+  const apply = (id, v) => {
+    const box = $('c-' + id);
+    if (!box) return;
+    box.checked = v;
+    $('li-' + id).classList.toggle('done', v);
+  };
+  const count = () => {
+    for (const p of P) {
+      let pd = 0, pt = 0;
+      for (const g of p.groups) {
+        const d = g.items.filter(i => st[i[0]]).length, t = g.items.length;
+        pd += d; pt += t;
+        $('n-g-' + g.id).textContent = `${d} / ${t}`;
+        $('g-' + g.id).classList.toggle('full', d === t);
+      }
+      $('n-' + p.id).textContent = `${pd} / ${pt}`;
+      $('p-' + p.id).textContent = `${pd} / ${pt}`;
+      $('f-' + p.id).style.width = (pt ? pd / pt * 100 : 0) + '%';
+    }
+  };
+  ALL.forEach(id => apply(id, !!st[id]));
+  count();
+
+  $('cols').addEventListener('change', e => {
+    const el = e.target;
+    if (!el.id || !el.id.startsWith('c-')) return;
+    const id = el.id.slice(2);
+    st[id] = el.checked;
+    apply(id, el.checked);
+    count();
+    keep();
+  });
+
+  // D-day (기기 현지 날짜 기준)
+  const now = new Date(), t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const dep = new Date(2026, 11, 27), home = new Date(2027, 0, 3);
+  const n = Math.round((dep - t0) / 864e5);
+  $('dd').textContent = n > 0 ? `D-${n}` : n === 0 ? 'D-day' : t0 <= home ? '여행 중' : '다녀왔어요';
+  $('ddl').textContent = n > 0 ? '출발까지' : n === 0 ? '오늘 출발' : '';
+
+  // 남은 것만 보기
+  let only = false;
+  try { only = localStorage.getItem(OKEY) === '1'; } catch (e) { /* 무시 */ }
+  $('only').checked = only;
+  document.body.classList.toggle('only-left', only);
+  $('only').addEventListener('change', e => {
+    const v = e.target.checked;
+    document.body.classList.toggle('only-left', v);
+    try { localStorage.setItem(OKEY, v ? '1' : '0'); } catch (err) { /* 무시 */ }
+  });
+}
+</script>
+</body>
+</html>
