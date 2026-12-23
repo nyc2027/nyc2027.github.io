@@ -791,6 +791,19 @@
   .near-txt { display: flex; flex-wrap: wrap; gap: 2px 8px; font-size: 12.5px; color: var(--ink); word-break: keep-all; }
   .near-txt b { font-weight: 700; }
   .near-txt span { color: var(--muted); }
+  /* 필름 카메라 메모 (올림푸스 뮤2) */
+  .film-note {
+    margin: 14px 0 0;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--ct, var(--c));
+    border-radius: 12px;
+    background: var(--surface-2);
+  }
+  .film-roll { font: 600 12px/1.3 var(--f-body); color: var(--ink); margin-left: 4px; }
+  .film-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 12.5px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+  .film-list li { position: relative; padding-left: 12px; }
+  .film-list li::before { content: ""; position: absolute; left: 1px; top: .62em; width: 5px; height: 5px; border-radius: 50%; background: var(--ct, var(--c)); }
   /* 산책 길 (먹거리 핀과 구분) */
   .near-walk { border-color: rgba(13, 148, 136, .45); }
   .near-walk .near-head { color: #0f9e8e; }
@@ -895,6 +908,12 @@ const GOOGLE_MAP_ID = 'DEMO_MAP_ID';
         { t: '14:00', name: 'MoMA 한국어 도슨트', memo: '현대미술, ~16:30', short: 'MoMA', lat: 40.7614, lng: -73.9776 },
         { t: '19:00', name: '닉스 경기 @ MSG', memo: '농구 직관', short: 'MSG', lat: 40.7505, lng: -73.9934 },
       ],
+      film: { roll: '울트라맥스 400', tips: [
+        '인천 출국 검색대에서 필름·카메라 손 검사 요청 ("Hand check for film, please")',
+        '첫 롤 · 시차 적응하며 편하게 (~22컷) · 남으면 다음 날로',
+        'MoMA·MSG는 플래시 끄기 (뮤2는 덮개를 닫으면 플래시가 다시 켜져요)',
+        '필름이 모자랄 것 같으면 MSG 가기 전 B&H (9번가/34가 · 일 10~18시)',
+      ] },
       nearby: [
         { name: 'Ess-a-Bagel (32가)', emoji: '🥯', memo: 'MSG 근처 · 일요일도 영업 (칙필레는 일요일 휴무)', lat: 40.7487, lng: -73.9893 },
         { name: '할랄 가이즈 (원조 카트)', emoji: '🧆', memo: 'MoMA 1블록 · 53가&6애비뉴 · 치킨/자이로 오버 라이스 (10시~새벽)', lat: 40.7618, lng: -73.9794 },
@@ -915,6 +934,11 @@ const GOOGLE_MAP_ID = 'DEMO_MAP_ID';
         { t: '18:00', name: 'Shake Shack (극장가)', memo: '🍔 공연 전 저녁 · 뉴욕 탄생 버거·셰이크 · 8번가/44가', short: 'Shake Shack', lat: 40.7584, lng: -73.9892 },
         { t: '19:00', name: '시카고 @ 앰배서더 시어터', memo: '~21:30 · 2시간 30분(인터미션 포함) · 219 W 49th St', short: '앰배서더 시어터', lat: 40.7613, lng: -73.9851 },
       ],
+      film: { roll: '울트라맥스 400 → 시네스틸 800T ①', tips: [
+        '울트라맥스는 메트·센트럴파크에서 마무리 (남으면 밤까지 이어 찍고, 끝나면 바로 800T)',
+        '16:15쯤 공원 남쪽 끝에서 800T ① 넣기 → 5번가 윈도우 · Saks 라이트쇼 · 록펠러 트리 · 극장가 간판',
+        '시카고는 공연 중 촬영 금지 · 끝나고 타임스스퀘어 지나며 남은 컷 다 쓰기 (800T는 낮으로 넘기지 않기)',
+      ] },
       nearby: [
         { name: 'Ess-a-Bagel (3번가)', emoji: '🥯', memo: '메트·센트럴파크 전후 아침', lat: 40.7542, lng: -73.9722 },
         { name: '칙필레 (8번가/48가)', emoji: '🐔', memo: '시카고 전후 극장가', lat: 40.7578, lng: -73.9896 },
@@ -935,6 +959,10 @@ const GOOGLE_MAP_ID = 'DEMO_MAP_ID';
         { t: '16:30', name: "L'industrie 피자", memo: '🍕 오후 간식 · 뉴욕 top 조각피자 · 윌리엄스버그 원조점 · 조각 하나 가볍게', short: "L'industrie", lat: 40.7116, lng: -73.9579 },
         { t: '18:15', name: '피터루거 스테이크하우스', memo: '🥩 18:15 예약 완료 · 1887년 뉴욕 최고 명성 · 동행과 2인 포션 · 해외 신용카드 X → 현금(2인 $250~300) 또는 미국 직불카드', short: '피터루거', lat: 40.7099, lng: -73.9625 },
       ],
+      film: { roll: '포트라 400 ①', tips: [
+        '낮 풍경이 가장 좋은 날 (~36컷) · 페리·자유의여신상 → 차이나타운 → 브루클린 브리지 → 덤보',
+        '브루클린 하이츠 노을(16:30쯤)과 피터루거 실내까지 · 남으면 다음 날로',
+      ] },
       nearby: [
         { name: 'Ess-a-Bagel (월가)', emoji: '🥯', memo: '페리·월가 황소 근처 아침', lat: 40.7087, lng: -74.0111 },
         { name: 'Russ & Daughters', emoji: '🐟', memo: '1914년 훈제연어·베이글 성지 · LES · ~오후 4시', lat: 40.7226, lng: -73.9883 },
@@ -962,6 +990,10 @@ const GOOGLE_MAP_ID = 'DEMO_MAP_ID';
         { t: '19:05', name: '빌리지 뱅가드 · Chris Potter Quartet', memo: '🎷 20시 공연(~21:15) · 19시 입장, 선착순 좌석 · 음료 1잔 필수 · 카츠에서 F호선 → 웨스트 4번가역(15분)', short: '빌리지 뱅가드', lat: 40.7360, lng: -74.0017 },
         { t: '21:30', name: "McSorley's Old Ale House", memo: '공연 후 한두 잔 · 1854년 역사적 펍 · 라이트/다크 맥주 · 현금만 · 새벽 1시까지 · 22:30엔 숙소로(다음 날 볼드랍)', short: "McSorley's", lat: 40.7287, lng: -73.9896 },
       ],
+      film: { roll: '포트라 400 ②', tips: [
+        "써밋 거울방 · 하이라인·Vessel · 카츠 네온 · 뱅가드 간판 · McSorley's",
+        '뱅가드는 공연 중 촬영 X · 남은 컷은 12/31 낮에 쓰기',
+      ] },
       nearby: [
         { name: '칙필레 (6번가/42가)', emoji: '🐔', memo: '써밋 오전 전후', lat: 40.7517, lng: -73.9861 },
         { name: "Joe's Pizza (원조·카민 St)", emoji: '🍕', memo: '스파이더맨에 나온 그 집 · 뉴욕 클래식 슬라이스 · 웨스트빌리지', lat: 40.7307, lng: -74.0022 },
@@ -982,6 +1014,12 @@ const GOOGLE_MAP_ID = 'DEMO_MAP_ID';
         { t: '09:00', name: 'City Acres Market (아침·간식)', memo: '🥪 숙소 앞 24시간 델리 · 에그샌드위치로 아침 + 14시간 버틸 간식·물 · BCD는 10:30 오픈이라 이날은 패스', short: 'City Acres', lat: 40.7491, lng: -73.9382 },
         { t: '10:00', name: '타임스스퀘어 볼드랍', memo: '10시 진입 ~ 자정 · ⚠️ 백팩·큰 가방·우산 반입 불가 · 재입장 X · 화장실 없음 · 핫팩·방한 필수', short: '타임스스퀘어', lat: 40.7580, lng: -73.9855 },
       ],
+      film: { roll: '포트라 400 ② → 시네스틸 800T ②', tips: [
+        '800T ②는 패딩 안주머니에 (가방 반입 X)',
+        '포트라 남은 컷은 낮에 기다리며 다 쓰고 → 덜 추운 낮에 그 자리에서 800T ② 넣기',
+        '카운트다운·자정 꽃가루까지 ~24컷 · 10컷은 1/1 탑오브더록용으로 남기기',
+        '추우면 배터리가 빨리 닳아요 · 카메라는 몸 가까이',
+      ] },
       nearby: [
         { name: 'Ess-a-Bagel (32가)', emoji: '🥯', memo: '진입 전 시간 남으면 · 32가', lat: 40.7487, lng: -73.9893 },
         { name: '칙필레 (8번가/42가)', emoji: '🐔', memo: '타임스스퀘어 진입 전', lat: 40.7578, lng: -73.9896 },
@@ -1001,6 +1039,10 @@ const GOOGLE_MAP_ID = 'DEMO_MAP_ID';
         { t: '12:30', name: '소호 쇼핑', memo: "1/1은 단축 영업 매장 많음(보통 11~18시) · Trader Joe's는 1/1 휴무라 12/30으로 이동", short: '소호', lat: 40.7230, lng: -74.0000 },
         { t: '15:30', name: '탑오브더록', memo: '노을 ~ 야경', short: '탑오브더록', lat: 40.7593, lng: -73.9794 },
       ],
+      film: { roll: '시네스틸 800T ② (남은 ~10컷)', tips: [
+        '소호는 낮이라 파랗게 나오니 조금만',
+        '탑오브더록 노을 → 야경에 아끼기',
+      ] },
       nearby: [
         { name: '할랄 가이즈 (원조 카트)', emoji: '🧆', memo: '탑오브더록 3블록 · 53가&6애비뉴 (10시~새벽)', lat: 40.7618, lng: -73.9794 },
         { name: 'Dominique Ansel (크로넛)', emoji: '🥐', memo: '크로넛 발명가 · 소호 · 오후 7시까지', lat: 40.7253, lng: -74.0029 },
@@ -1022,6 +1064,10 @@ const GOOGLE_MAP_ID = 'DEMO_MAP_ID';
         { t: '07:15', name: 'JFK 공항', memo: '✈️ 10:30 출발 → 인천 1/3(일) 16:15 도착 · 3시간 넘게 여유 있게 도착', short: 'JFK', airport: true, lat: 40.6413, lng: -73.7781,
           via: 'DRIVING', alt: 'TRANSIT', legNote: '우버 (LIC→JFK 약 35분) · 10:30 KE 출발' },
       ],
+      film: { roll: '현상은 한국에서', tips: [
+        'JFK 검색대에서 필름·카메라 손 검사 요청 ("Hand check for film, please") · CT 스캐너는 필름을 뿌옇게 만들 수 있어요',
+        '현상은 일반 컬러 현상(C-41) · "시네스틸 800T, 낮 컷은 색 보정해서 스캔"이라고 말하기',
+      ] },
       nearby: [
         { name: 'City Acres Market (LIC)', emoji: '🛒', memo: '숙소 근처 마트 · 24시간 · 델리·베이커리', lat: 40.7491, lng: -73.9382 },
         { name: 'No Stress Coffee (LIC)', emoji: '☕', memo: '숙소 근처 카페 · 크루아상·커피 (8~18시)', lat: 40.7485, lng: -73.9406 },
@@ -1076,6 +1122,12 @@ const GOOGLE_MAP_ID = 'DEMO_MAP_ID';
     if (eats.length) out += `<div class="near-note"><p class="near-head">👀 보이면 먹기 <em>동선과 무관 · 지도엔 점선 핀</em></p><ul class="near-list">${eats.map(row).join('')}</ul></div>`;
     if (walks.length) out += `<div class="near-note near-walk"><p class="near-head">🚶 걸어볼 길 <em>동선 근처 · 지도엔 점선 핀</em></p><ul class="near-list">${walks.map(row).join('')}</ul></div>`;
     return out;
+  }
+
+  // 🎞 필름 메모 — 그날 카메라에 들어 있는 필름과 교체 시점
+  function filmHtml(day) {
+    if (!day.film) return '';
+    return `<div class="film-note"><p class="near-head">🎞 필름 <span class="film-roll">${esc(day.film.roll)}</span> <em>올림푸스 뮤2</em></p><ul class="film-list">${day.film.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`;
   }
 
   // 그날 지도에 찍을 숙소 마커 (출발·복귀 숙소가 같으면 하나)
@@ -1601,6 +1653,7 @@ const GOOGLE_MAP_ID = 'DEMO_MAP_ID';
         <div class="day-lines" id="dayLines" hidden></div>
       </header>
       <ol class="stops">${rowHtml}</ol>
+      ${filmHtml(day)}
       ${nearbyHtml(day)}
       <p class="panel-foot">장소를 누르면 지도에서 확대되고, 장소 사이의 이동 칸을 누르면 지하철 타는 법이 펼쳐집니다.
         지도 선은 실제 경로(지하철은 노선 색, 도보는 점선)이고, 경로를 못 불러오면 직선으로 보여요.
