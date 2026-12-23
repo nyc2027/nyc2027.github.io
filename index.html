@@ -73,9 +73,14 @@
     height: 100dvh;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto clamp(220px, 42dvh, 540px) minmax(0, 1fr);
+    grid-template-rows: auto auto var(--map-h, clamp(220px, 42dvh, 540px)) minmax(0, 1fr);
     grid-template-areas: "head" "tabs" "map" "panel";
   }
+  /* 손잡이를 놓으면 가까운 단계로 부드럽게 */
+  .app.is-settling { transition: grid-template-rows .3s cubic-bezier(.2, .8, .2, 1); }
+  .app.is-dragging { -webkit-user-select: none; user-select: none; }
+  /* 일정이 화면 가득일 땐 지도 버튼이 시트 모서리로 비치지 않게 */
+  .app[data-sheet="full"] .map-ctl, .app[data-sheet="full"] .map-note { visibility: hidden; }
 
   /* ---------- 헤더 ---------- */
   .masthead {
@@ -134,8 +139,8 @@
   .mh-link {
     display: inline-flex;
     align-items: center;
-    min-height: 28px;
-    padding: 0 11px;
+    min-height: 32px;
+    padding: 0 12px;
     border-radius: 99px;
     background: rgba(255, 255, 255, .14);
     color: #fff;
@@ -160,7 +165,8 @@
   }
   .tabs::-webkit-scrollbar { display: none; }
   .tab {
-    flex: 1 0 46px;
+    flex: 1 1 0;
+    min-width: 38px;
     position: relative;
     display: flex;
     flex-direction: column;
@@ -253,7 +259,8 @@
   .map-ctl button {
     border: 0;
     background: none;
-    padding: 7px 12px;
+    min-height: 34px;
+    padding: 8px 13px;
     border-radius: 999px;
     font: 600 12.5px/1 var(--f-body);
     color: var(--muted);
@@ -460,19 +467,54 @@
   .sc-scale path { fill: none; stroke: var(--muted); stroke-width: 1.5; }
   .sc-scale text { fill: var(--muted); font: 500 10.5px var(--f-head); text-anchor: middle; }
 
-  /* ---------- 리스트 패널 ---------- */
-  .panel {
+  /* ---------- 리스트 패널 (모바일: 손잡이로 크기 조절하는 시트) ---------- */
+  .sheet {
     grid-area: panel;
     position: relative;
     z-index: 2;
     min-height: 0;
-    overflow-y: auto;
-    overscroll-behavior: contain;
+    display: flex;
+    flex-direction: column;
     margin-top: -16px;
-    padding: 22px 16px calc(28px + env(safe-area-inset-bottom));
     border-radius: 18px 18px 0 0;
     background: var(--bg);
     box-shadow: 0 -8px 24px rgba(10, 25, 45, .14);
+  }
+  .grip {
+    flex: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 28px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 18px 18px 0 0;
+    background: none;
+    cursor: grab;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .grip span {
+    width: 40px;
+    height: 5px;
+    border-radius: 3px;
+    background: var(--muted);
+    opacity: .45;
+    transition: opacity .15s, width .15s;
+  }
+  .grip:hover span, .app.is-dragging .grip span { opacity: .75; width: 48px; }
+  .app.is-dragging .grip { cursor: grabbing; }
+  .grip:focus-visible { outline: none; }
+  .grip:focus-visible span { opacity: 1; outline: 2px solid var(--ink); outline-offset: 3px; }
+  .panel {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 16px calc(28px + env(safe-area-inset-bottom));
     outline: none;
   }
   .day-kicker {
@@ -832,13 +874,14 @@
     .masthead h1 { font-size: 36px; }
     .tabs { padding: 10px 24px 20px; }
     .tab { flex-basis: 42px; }
-    .panel {
+    .sheet {
       margin-top: 0;
-      padding: 24px 24px 32px;
       border-radius: 0;
       border-right: 1px solid var(--line);
       box-shadow: none;
     }
+    .grip { display: none; }
+    .panel { padding: 24px 24px 32px; }
     .map-ctl { top: 16px; left: 16px; }
     .map-note { left: 16px; right: auto; bottom: 20px; max-width: 420px; }
   }
@@ -874,7 +917,10 @@
     </div>
   </main>
 
-  <section class="panel daycolor" id="panel" role="tabpanel" tabindex="-1"></section>
+  <div class="sheet" id="sheet">
+    <button type="button" class="grip" id="grip" aria-label="일정 칸 크기 조절"><span></span></button>
+    <section class="panel daycolor" id="panel" role="tabpanel" tabindex="-1"></section>
+  </div>
 </div>
 
 <noscript><p style="padding:16px">이 페이지는 JavaScript가 필요합니다.</p></noscript>
@@ -1730,7 +1776,10 @@ const GOOGLE_MAP_ID = 'DEMO_MAP_ID';
     const ls = e.target.closest('.leg-sum');
     if (ls) { toggleLeg(Number(ls.dataset.leg)); return; }
     const b = e.target.closest('.row-btn');
-    if (b) select(b.dataset.key);
+    if (b) {
+      select(b.dataset.key);
+      if (sheet.snap === 'full') sheet.set('half');
+    }
   });
 
   function scrollRowIntoView(key) {
@@ -1767,7 +1816,10 @@ const GOOGLE_MAP_ID = 'DEMO_MAP_ID';
   function select(key, { fromMap = false } = {}) {
     state.active = key;
     panel.querySelectorAll('.row').forEach(r => r.classList.toggle('is-active', r.dataset.key === key));
-    if (key && fromMap) scrollRowIntoView(key);
+    if (key && fromMap) {
+      if (sheet.snap === 'peek') sheet.set('half');
+      scrollRowIntoView(key);
+    }
     if (!view) return;
     view.highlight(key);
     if (key) view.focus(key, { zoom: !fromMap });
@@ -1783,6 +1835,105 @@ const GOOGLE_MAP_ID = 'DEMO_MAP_ID';
   }
   $('#fitRoute').addEventListener('click', () => setWithLodge(false));
   $('#fitAll').addEventListener('click', () => setWithLodge(true));
+
+  /* ------------------------------------------------------------------
+   * 모바일: 일정 칸 손잡이 (위로 끌면 일정 크게, 아래로 끌면 지도 크게)
+   *   peek = 지도 크게 · 일정은 제목만 / half = 반반 / full = 일정이 화면 가득
+   * ------------------------------------------------------------------ */
+  const sheet = (() => {
+    const app = $('.app'), grip = $('#grip'), mapEl = $('.mapwrap');
+    const mobile = matchMedia('(max-width: 959px)');
+    const KEY = 'nyc-trip-sheet';
+    const LABEL = { peek: '지도 크게', half: '반반', full: '일정 크게' };
+    const ORDER = ['full', 'half', 'peek']; // 지도 높이가 작은 순
+    let snap = 'half';
+    try { if (ORDER.includes(localStorage.getItem(KEY))) snap = localStorage.getItem(KEY); } catch (e) { /* 무시 */ }
+
+    // 각 단계의 지도 높이(px). 시트는 지도 위로 16px 겹쳐 있어요.
+    function heights() {
+      const avail = app.getBoundingClientRect().bottom - mapEl.getBoundingClientRect().top;
+      return { full: 16, half: Math.round(avail * 0.5), peek: Math.max(16, Math.round(avail - 170 + 16)) };
+    }
+    let raf = 0, pending = 0;
+    function setMapH(px) {
+      pending = px;
+      if (!raf) raf = requestAnimationFrame(() => { raf = 0; app.style.setProperty('--map-h', pending + 'px'); });
+    }
+    function refit() {
+      if (!view || snap === 'full') return;
+      if (state.active && view === GMap) view.focus(state.active, { zoom: false });
+      else view.fit();
+    }
+    let settleTimer = 0;
+    function set(name, { animate = true } = {}) {
+      if (!mobile.matches) { app.style.removeProperty('--map-h'); return; }
+      snap = name;
+      try { localStorage.setItem(KEY, name); } catch (e) { /* 무시 */ }
+      const go = animate && !reduceMotion;
+      app.classList.toggle('is-settling', go);
+      cancelAnimationFrame(raf); raf = 0;
+      app.style.setProperty('--map-h', heights()[name] + 'px');
+      app.dataset.sheet = name;
+      grip.setAttribute('aria-label', `일정 칸 크기 조절 · 지금: ${LABEL[name]} · 탭하면 ${name === 'full' ? '반으로' : '크게'}`);
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(() => { app.classList.remove('is-settling'); refit(); }, go ? 320 : 0);
+    }
+    function step(dir) { // dir: -1 = 일정 크게, +1 = 지도 크게
+      set(ORDER[Math.min(ORDER.length - 1, Math.max(0, ORDER.indexOf(snap) + dir))]);
+    }
+    const tapNext = () => set(snap === 'full' ? 'half' : snap === 'half' ? 'full' : 'half');
+
+    let drag = null;
+    grip.addEventListener('pointerdown', e => {
+      if (!mobile.matches || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      const now = performance.now();
+      drag = { id: e.pointerId, y0: e.clientY, h0: mapEl.getBoundingClientRect().height, y: e.clientY, t: now, v: 0, moved: false, max: heights().peek };
+      grip.setPointerCapture(e.pointerId);
+      clearTimeout(settleTimer);
+      app.classList.remove('is-settling');
+      app.classList.add('is-dragging');
+    });
+    grip.addEventListener('pointermove', e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dy = e.clientY - drag.y0;
+      if (Math.abs(dy) > 5) drag.moved = true;
+      const now = performance.now();
+      if (now > drag.t) drag.v = (e.clientY - drag.y) / (now - drag.t); // px/ms, +면 아래로
+      drag.y = e.clientY; drag.t = now;
+      setMapH(Math.round(Math.min(drag.max, Math.max(16, drag.h0 + dy))));
+    });
+    function end(e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      const d = drag; drag = null;
+      app.classList.remove('is-dragging');
+      if (!d.moved) { tapNext(); return; }
+      const h = heights(), cur = Math.min(d.max, Math.max(16, d.h0 + (d.y - d.y0)));
+      let target;
+      if (Math.abs(d.v) > 0.45) { // 휙 튕기면 그 방향 다음 단계로
+        const list = ORDER.map(n => [n, h[n]]);
+        target = d.v > 0
+          ? (list.find(([, v]) => v > cur + 8) || list[list.length - 1])[0]
+          : ([...list].reverse().find(([, v]) => v < cur - 8) || list[0])[0];
+      } else {
+        target = ORDER.reduce((a, n) => (Math.abs(h[n] - cur) < Math.abs(h[a] - cur) ? n : a), ORDER[0]);
+      }
+      set(target);
+    }
+    grip.addEventListener('pointerup', end);
+    grip.addEventListener('pointercancel', end);
+    grip.addEventListener('click', e => { if (e.detail === 0) tapNext(); }); // 키보드 Enter/Space
+    grip.addEventListener('keydown', e => {
+      if (e.key === 'ArrowUp') { e.preventDefault(); step(-1); }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); step(1); }
+    });
+
+    // 화면 크기·방향이 바뀌면 같은 단계로 다시 맞추기
+    let rt = 0;
+    addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => set(snap, { animate: false }), 120); });
+    mobile.addEventListener('change', () => set(snap, { animate: false }));
+
+    return { set, get snap() { return mobile.matches ? snap : null; }, init: () => set(snap, { animate: false }) };
+  })();
 
   /* ------------------------------------------------------------------
    * Google 지도
@@ -2208,6 +2359,7 @@ const GOOGLE_MAP_ID = 'DEMO_MAP_ID';
    * 시작
    * ------------------------------------------------------------------ */
   renderTabs();
+  sheet.init();
   setWithLodge(state.withLodge);
   const fromHash = hashIdx();
   selectDay(fromHash >= 0 ? fromHash : Math.max(0, todayIdx()), { hash: fromHash < 0 });
