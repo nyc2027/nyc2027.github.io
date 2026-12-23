@@ -9,6 +9,8 @@ Google Maps JavaScript API를 쓰고, 빌드 도구 없이 브라우저에서 �
 ```
 index.html                     페이지 전체 (데이터·스타일·스크립트)
 checklist.html                 출발 전 확인·짐 체크리스트 (체크 상태는 브라우저 localStorage에 저장)
+manifest.webmanifest, sw.js   홈 화면 앱 설정 · 오프라인 저장 (페이지는 항상 새로 받고, 신호 없으면 저장본)
+icons/                         홈 화면 아이콘
 .github/workflows/deploy.yml   GitHub Pages 배포 (API 키 주입)
 ```
 
