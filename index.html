@@ -2445,6 +2445,8 @@ const GOOGLE_MAP_ID = 'DEMO_MAP_ID';
     nokey: '<b>간이 지도 미리보기</b> · <code>GOOGLE_MAPS_API_KEY</code>에 키를 넣으면 실제 Google 지도로 바뀝니다.',
     auth: '<b>Google 지도 인증 실패</b> · API 키, Maps JavaScript API 사용 설정, 결제 계정, 웹사이트 제한을 확인하세요. 지금은 간이 지도로 보여드려요.',
     error: '<b>Google 지도를 불러오지 못했어요</b> · 네트워크를 확인하세요. 지금은 간이 지도로 보여드려요.',
+    offline: '<b>지금은 인터넷이 안 돼요</b> · 간이 지도로 보여드려요. 인터넷이 되면 새로고침하세요.',
+    slow: '<b>Google 지도가 너무 느려요</b> · 신호가 약해서 간이 지도로 바꿨어요. 신호가 좋아지면 새로고침하세요.',
   };
 
   function useSchematic(reason) {
@@ -2469,13 +2471,32 @@ const GOOGLE_MAP_ID = 'DEMO_MAP_ID';
   // API 키가 틀렸거나 제한에 걸리면 Google이 이 함수를 호출합니다
   window.gm_authFailure = () => useSchematic('auth');
 
+  // 실제로 인터넷이 되는지 (와이파이·셀룰러에 붙어 있어도 데이터가 안 될 때가 있음)
+  async function reachable() {
+    if (!navigator.onLine) return false;
+    const ctl = new AbortController();
+    const t = setTimeout(() => ctl.abort(), 4000);
+    try {
+      await fetch('https://www.gstatic.com/generate_204', { mode: 'no-cors', cache: 'no-store', signal: ctl.signal });
+      return true;
+    } catch (e) {
+      return false;
+    } finally {
+      clearTimeout(t);
+    }
+  }
+
   async function startMap() {
     const key = (GOOGLE_MAPS_API_KEY || '').trim();
     if (!key || key === 'YOUR_API_KEY') { useSchematic('nokey'); return; }
+    // 오프라인이면 Google을 아예 부르지 않음 — 브라우저 캐시에 남은 지도 스크립트가 반쯤 뜨다 오류 창을 띄우는 걸 막음
+    if (!(await reachable())) { useSchematic('offline'); return; }
+    const slow = setTimeout(() => { if (view !== GMap) useSchematic('slow'); }, 12000);
     try {
       await loadGoogleMaps();
       await GMap.init($('#gmap'));
-      if (view === Schematic) return; // 로드 중 인증 실패
+      clearTimeout(slow);
+      if (view === Schematic) return; // 로드 중 인증 실패 또는 너무 느려서 간이 지도로 바꿈
       $('#mapLoading').hidden = true;
       view = GMap;
       GMap.render(DAYS[state.idx]);
@@ -2483,6 +2504,7 @@ const GOOGLE_MAP_ID = 'DEMO_MAP_ID';
       refreshLegs(DAYS[state.idx]);
       loadRoutes(DAYS[state.idx]);
     } catch (err) {
+      clearTimeout(slow);
       console.warn(err);
       useSchematic('error');
     }
