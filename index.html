@@ -149,6 +149,8 @@
     white-space: nowrap;
   }
   .mh-link:hover { background: rgba(255, 255, 255, .24); }
+  .mh-sos { background: #c0392b; }
+  .mh-sos:hover { background: #d4493a; }
   .mh-link:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
   /* ---------- 날짜 탭 (가로 스크롤) ---------- */
@@ -443,6 +445,7 @@
   .sc-dot { fill: var(--line); }
   .sc-casing { fill: none; stroke: var(--surface); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
   .sc-route { fill: none; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+  .sc-walkpath { fill: none; stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: .1 6.5; }
   .sc-dash { fill: none; stroke: var(--muted); stroke-width: 2; stroke-dasharray: 5 6; opacity: .75; }
   .sc-mk { cursor: pointer; }
   .sc-in { transform-box: fill-box; transform-origin: center; transition: transform .2s cubic-bezier(.3, 1.5, .6, 1); }
@@ -862,6 +865,13 @@
   .guide-list li { position: relative; padding-left: 25px; counter-increment: g; }
   .guide-list li::before { content: counter(g); position: absolute; left: 0; top: 1px; width: 17px; height: 17px; border-radius: 50%; background: var(--ct, var(--c)); color: var(--surface, #fff); font: 700 10.5px/17px var(--f-body); text-align: center; }
   .guide-list b { display: block; color: var(--ink); font-weight: 700; }
+  .off-txt { margin: 0 0 10px; font-size: 12.5px; line-height: 1.55; color: var(--muted); word-break: keep-all; }
+  .off-btn { min-height: 40px; padding: 0 16px; border: 0; border-radius: 99px; background: var(--ct, var(--c)); color: #fff; font: 600 13.5px/1 var(--f-body); cursor: pointer; }
+  @media (prefers-color-scheme: dark) { .off-btn { color: #0c1420; } }
+  .off-btn:disabled { opacity: .55; cursor: default; }
+  .off-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .off-msg { margin: 8px 0 0; font-size: 12.5px; color: var(--ink); }
+  .off-msg:empty { display: none; }
   /* 산책 길 (먹거리 핀과 구분) */
   .near-walk { border-color: rgba(13, 148, 136, .45); }
   .near-walk .near-head { color: #0f9e8e; }
@@ -908,7 +918,7 @@
   <header class="masthead">
     <div>
       <p class="eyebrow"><i></i>Winter Solo Trip</p>
-      <div class="mh-title"><h1>New York</h1><a class="mh-link" href="checklist.html">체크리스트</a></div>
+      <div class="mh-title"><h1>New York</h1><a class="mh-link" href="checklist.html">체크리스트</a><a class="mh-link mh-sos" href="sos.html">비상시</a></div>
     </div>
     <p class="range"><b>2026.12.27</b><br>→ 2027.01.02</p>
   </header>
@@ -1259,6 +1269,52 @@ const GOOGLE_MAP_ID = 'DEMO_MAP_ID';
     return `<div class="film-note guide-note"><p class="near-head">${esc(g.head)}${g.note ? ` <em>${esc(g.note)}</em>` : ''}</p><ol class="guide-list">${g.steps.map(([k, v]) => `<li><b>${esc(k)}</b>${esc(v)}</li>`).join('')}</ol></div>`;
   }
 
+  // 📥 오프라인 저장 — 7일 치 경로를 한 번에 받아 폰에 남겨 둠 (인터넷 없을 때 이동 칸·간이 지도에 표시)
+  const OFF_KEY = 'nyc-offline';
+  function offMeta() { try { return JSON.parse(localStorage.getItem(OFF_KEY) || 'null'); } catch (e) { return null; } }
+  function offlineHtml() {
+    const m = offMeta();
+    const when = m ? new Intl.DateTimeFormat('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(m.at)) : '';
+    return `<div class="film-note off-card" id="offCard"><p class="near-head">📥 오프라인 저장 <em>${m ? `${esc(when)} 저장 · 경로 ${m.ok}개` : '아직 안 했어요'}</em></p>
+      <p class="off-txt">와이파이에서 한 번 누르면 7일 치 지하철·도보 경로를 폰에 저장해요. 인터넷이 없을 때도 이동 칸에서 몇 호선 타고 어디서 내리는지 보이고, 간이 지도에 노선이 그려져요. 일정을 바꾼 뒤엔 다시 눌러 주세요.</p>
+      <button type="button" class="off-btn" id="offBtn">${m ? '다시 저장하기' : '지금 저장하기'}</button>
+      <p class="off-msg" id="offMsg" role="status" aria-live="polite"></p></div>`;
+  }
+  let offBusy = false;
+  async function saveOffline() {
+    if (offBusy) return;
+    const say = t => { const el = $('#offMsg'); if (el) el.textContent = t; };
+    if (!navigator.onLine) { say('지금은 인터넷이 없어요. 와이파이에 연결한 뒤 눌러 주세요.'); return; }
+    if (view !== GMap || Routes.disabled) { say('Google 지도가 열려 있을 때만 저장할 수 있어요. 인터넷을 확인하고 새로고침해 주세요.'); return; }
+    offBusy = true;
+    const all = new Map();
+    DAYS.forEach(d => buildLegs(d).forEach(l => [l, l.altLeg].filter(Boolean).forEach(x => all.set(x.sig, x))));
+    const list = [...all.values()], queue = list.slice();
+    let done = 0, ok = 0;
+    const tick = () => { say(`저장 중… ${done}/${list.length}`); const b = $('#offBtn'); if (b) b.disabled = true; };
+    tick();
+    const worker = async () => {
+      while (queue.length) {
+        const l = queue.shift();
+        let r = Routes.peek(l);
+        if (!r) r = await Routes.get(l).catch(() => null);
+        if (r && r.ok && Routes.keep(l)) ok++;
+        done++; tick();
+        if (Routes.disabled) queue.length = 0;
+      }
+    };
+    await Promise.all([worker(), worker(), worker()]);
+    // 페이지(일정·체크리스트·비상시)도 최신으로 한 번 더 받아 저장
+    await Promise.all(['./', 'index.html', 'checklist.html', 'sos.html'].map(u => fetch(u, { cache: 'reload' }).catch(() => null)));
+    try { if (navigator.storage && navigator.storage.persist) await navigator.storage.persist(); } catch (e) { /* 무시 */ }
+    try { localStorage.setItem(OFF_KEY, JSON.stringify({ at: Date.now(), ok, total: list.length })); } catch (e) { /* 무시 */ }
+    offBusy = false;
+    const card = $('#offCard');
+    if (card) card.outerHTML = offlineHtml();
+    say(ok === list.length ? `완료 · 경로 ${ok}개를 저장했어요. 이제 인터넷 없이도 보여요.` : `경로 ${ok}/${list.length}개 저장 · 나머지는 경로 정보가 없거나 저장 공간이 부족해요.`);
+    refreshLegs(DAYS[state.idx]);
+  }
+
   // 🍽 끼니 — 그날 아침·점심·저녁
   function mealHtml(day) {
     if (!day.meals) return '';
@@ -1415,9 +1471,17 @@ const GOOGLE_MAP_ID = 'DEMO_MAP_ID';
       try {
         const raw = localStorage.getItem(`${this.VER}:${leg.sig}`);
         const o = raw && JSON.parse(raw);
-        if (o && o.ok && Date.now() - o.at < this.TTL) { this.mem.set(leg.sig, o); return o; }
+        if (o && o.ok && (o.keep || Date.now() - o.at < this.TTL)) { this.mem.set(leg.sig, o); return o; }
       } catch (e) { /* 무시 */ }
       return null;
+    },
+
+    // "오프라인 저장" — 기간 제한 없이 남겨 둠
+    keep(leg) {
+      const o = this.peek(leg);
+      if (!o || !o.ok) return false;
+      o.keep = true;
+      try { localStorage.setItem(`${this.VER}:${leg.sig}`, JSON.stringify(o)); return true; } catch (e) { return false; }
     },
 
     get(leg) {
@@ -1585,6 +1649,7 @@ const GOOGLE_MAP_ID = 'DEMO_MAP_ID';
     const hasTransit = res.segs.some(s => s.kind === 'transit');
     const basis = [];
     let body = '';
+    if (view !== GMap) basis.push('📥 저장된 경로');
     if (hasTransit) {
       basis.push(res.timed && leg.time ? `${nyTime(leg.time)} ${leg.timeType === 'arr' ? '도착' : '출발'} 기준` : '현재 시간표 기준');
       if (res.timed && leg.svcNote) basis.push(leg.svcNote);
@@ -1613,9 +1678,9 @@ const GOOGLE_MAP_ID = 'DEMO_MAP_ID';
 
   function legHtml(leg) {
     const live = view === GMap && !Routes.disabled;
-    const res = live ? Routes.peek(leg) : null;
+    const res = live || view === Schematic ? Routes.peek(leg) : null;
     const straight = `${leg.lodge ? '숙소 이동 · ' : ''}직선 ${fmtDist(km(leg.a, leg.b))}`;
-    if (!live) return `<div class="leg-plain">${straight}</div>`;
+    if (!res && !live) return `<div class="leg-plain">${straight}</div>`;
     if (!res) {
       const failed = Routes.mem.has(leg.sig) && !Routes.inflight.has(leg.sig);
       return `<div class="leg-plain${failed ? '' : ' is-loading'}">${straight} · ${failed ? '경로 정보 없음' : '경로 계산 중…'}</div>`;
@@ -1648,7 +1713,7 @@ const GOOGLE_MAP_ID = 'DEMO_MAP_ID';
     }
     const seen = new Map();
     buildLegs(day).forEach(l => {
-      const r = view === GMap ? Routes.peek(l) : null;
+      const r = Routes.peek(l);
       if (r && r.ok) r.segs.forEach(s => { if (s.kind === 'transit') seen.set(`${s.veh}|${s.short}|${s.name}`, s); });
     });
     if (!seen.size) { el.hidden = true; el.innerHTML = ''; return; }
@@ -1798,6 +1863,7 @@ const GOOGLE_MAP_ID = 'DEMO_MAP_ID';
       ${mealHtml(day)}
       ${filmHtml(day)}
       ${nearbyHtml(day)}
+      ${offlineHtml()}
       <p class="panel-foot">장소를 누르면 지도에서 확대되고, 장소 사이의 이동 칸을 누르면 지하철 타는 법이 펼쳐집니다.
         지도 선은 실제 경로(지하철은 노선 색, 도보는 점선)이고, 경로를 못 불러오면 직선으로 보여요.
         시간은 일정의 도착 시각 기준으로 계산한 참고용이며 실시간 시간표는 아닙니다.</p>
@@ -1815,6 +1881,7 @@ const GOOGLE_MAP_ID = 'DEMO_MAP_ID';
     updateDayLines(day);
   }
 
+  panel.addEventListener('click', e => { if (e.target.closest('#offBtn')) saveOffline(); });
   panel.addEventListener('click', e => {
     const ls = e.target.closest('.leg-sum');
     if (ls) { toggleLeg(Number(ls.dataset.leg)); return; }
@@ -2299,14 +2366,35 @@ const GOOGLE_MAP_ID = 'DEMO_MAP_ID';
       if (day.from) s += dashed(lodXY.get(day.from.id), stopXY[0]);
       if (day.to) s += dashed(stopXY[stopXY.length - 1], lodXY.get(day.to.id));
 
-      const d = stopXY.map((p, i) => `${i ? 'L' : 'M'}${f(p[0])} ${f(p[1])}`).join('');
-      s += `<path class="sc-casing" d="${d}"/><path class="sc-route" stroke="${lineC}" d="${d}"/>`;
+      // 장소 사이: "오프라인 저장"한 실제 경로가 있으면 그 길(지하철은 노선 색, 도보는 점선), 없으면 직선
+      const rowsL = buildRows(day), legsL = buildLegs(day), savedL = new Map();
+      legsL.forEach((l, j) => {
+        const a = rowsL[j], b = rowsL[j + 1];
+        if (a.kind !== 'stop' || b.kind !== 'stop' || a.airport || b.airport) return;
+        const r = Routes.peek(l);
+        if (r && r.ok && r.segs.some(sg => sg.path && sg.path.length > 1)) savedL.set(a.n - 1, r);
+      });
+      const pathD = pts => pts.map((pt, i) => { const [x, y] = P({ lat: pt[0], lng: pt[1] }); return `${i ? 'L' : 'M'}${f(x)} ${f(y)}`; }).join('');
+      let straightD = '', realSvg = '', arrows = '';
       for (let i = 0; i < stopXY.length - 1; i++) {
+        const r = savedL.get(i);
+        if (r) {
+          r.segs.forEach(sg => {
+            if (!sg.path || sg.path.length < 2) return;
+            const pd = pathD(sg.path);
+            if (sg.kind === 'walk') realSvg += `<path class="sc-walkpath" stroke="${lineC}" d="${pd}"/>`;
+            else realSvg += `<path class="sc-casing" d="${pd}"/><path class="sc-route" stroke="${sg.kind === 'transit' ? safeColor(sg.color, lineC) : lineC}" d="${pd}"/>`;
+          });
+          continue;
+        }
         const [x1, y1] = stopXY[i], [x2, y2] = stopXY[i + 1];
+        straightD += `M${f(x1)} ${f(y1)}L${f(x2)} ${f(y2)}`;
         if (Math.hypot(x2 - x1, y2 - y1) < 44) continue;
         const ang = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
-        s += `<path d="M-5 -4.5L5 0L-5 4.5z" fill="${lineC}" transform="translate(${f(x1 + (x2 - x1) * .55)} ${f(y1 + (y2 - y1) * .55)}) rotate(${f(ang)})"/>`;
+        arrows += `<path d="M-5 -4.5L5 0L-5 4.5z" fill="${lineC}" transform="translate(${f(x1 + (x2 - x1) * .55)} ${f(y1 + (y2 - y1) * .55)}) rotate(${f(ang)})"/>`;
       }
+      if (straightD) s += `<path class="sc-casing" d="${straightD}"/><path class="sc-route" stroke="${lineC}" d="${straightD}"/>`;
+      s += realSvg + arrows;
 
       // 참고 핀 (보이면 먹기·걸어볼 길·화장실) — 경로선에 연결하지 않고 위치만. 번호 핀에 가리도록 먼저 그림
       (day.nearby || []).forEach((nb) => {
@@ -2361,7 +2449,8 @@ const GOOGLE_MAP_ID = 'DEMO_MAP_ID';
 
   function useSchematic(reason) {
     $('#mapLoading').hidden = true;
-    $('#mapNoteText').innerHTML = NOTES[reason] || NOTES.error;
+    const saved = reason !== 'nokey' && offMeta();
+    $('#mapNoteText').innerHTML = (NOTES[reason] || NOTES.error) + (saved ? '<br>📥 저장해 둔 지하철 경로는 아래 이동 칸과 이 지도에 보여요.' : '');
     $('#mapNote').hidden = false;
     if (view === Schematic) return;
     GMap.clear();
@@ -2370,6 +2459,7 @@ const GOOGLE_MAP_ID = 'DEMO_MAP_ID';
     view = Schematic;
     Schematic.render(DAYS[state.idx]);
     Schematic.highlight(state.active);
+    refreshLegs(DAYS[state.idx]);
   }
   $('#mapNoteClose').addEventListener('click', () => {
     $('#mapNote').hidden = true;

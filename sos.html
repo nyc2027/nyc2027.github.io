@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1f3a5f" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#13243b" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="뉴욕 동선">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>비상시 · 뉴욕 여행</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+  :root {
+    --band: #1f3a5f;
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --surface-2: #e8edf3;
+    --ink: #13213a;
+    --muted: #5b697d;
+    --line: #d8dfe8;
+    --red: #c0392b;
+    --red-ink: #ffffff;
+    --shadow: 0 1px 2px rgba(15, 30, 55, .06), 0 6px 20px rgba(15, 30, 55, .09);
+    --f-head: "Space Grotesk", "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+    --f-body: "Inter", "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --band: #13243b;
+      --bg: #0c1420;
+      --surface: #152234;
+      --surface-2: #1b2b40;
+      --ink: #e6ecf4;
+      --muted: #95a5ba;
+      --line: #27394f;
+      --red: #ff8576;
+      --red-ink: #1a0b08;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .35);
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  * { min-width: 0; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 15.5px/1.55 var(--f-body);
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+    overflow-x: clip;
+  }
+  .in { max-width: 720px; margin: 0 auto; }
+  .gut {
+    padding-left: max(16px, 4vw, env(safe-area-inset-left));
+    padding-right: max(16px, 4vw, env(safe-area-inset-right));
+  }
+
+  /* 헤더 (지도·체크리스트와 같은 밤하늘 띠) */
+  .masthead {
+    position: relative;
+    overflow: hidden;
+    padding-top: calc(env(safe-area-inset-top) + 18px);
+    padding-bottom: 20px;
+    background: var(--band);
+    color: #fff;
+  }
+  .masthead::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(rgba(255, 255, 255, .18) 1px, transparent 1.6px),
+      radial-gradient(rgba(255, 255, 255, .09) 1px, transparent 1.6px);
+    background-size: 22px 22px, 13px 13px;
+    background-position: 0 0, 7px 9px;
+    -webkit-mask-image: linear-gradient(100deg, transparent 35%, #000 95%);
+    mask-image: linear-gradient(100deg, transparent 35%, #000 95%);
+  }
+  .masthead > * { position: relative; }
+  .nav { display: flex; gap: 8px; flex-wrap: wrap; }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 34px;
+    padding: 0 12px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, .12);
+    color: #fff;
+    text-decoration: none;
+    font: 600 13px/1 var(--f-body);
+  }
+  .back:hover { background: rgba(255, 255, 255, .2); }
+  .back:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .masthead h1 { margin: 14px 0 4px; font: 700 clamp(30px, 7vw, 40px)/1.05 var(--f-head); letter-spacing: -.02em; }
+  .masthead h1 i { display: inline-block; width: 12px; height: 12px; margin-right: 10px; vertical-align: .18em; border-radius: 3px; background: #e74c3c; }
+  .sub { margin: 0; font-size: 13.5px; color: rgba(255, 255, 255, .75); }
+
+  main { padding-block: 18px calc(env(safe-area-inset-bottom) + 32px); display: grid; gap: 14px; }
+  .card { background: var(--surface); border-radius: 16px; box-shadow: var(--shadow); padding: 16px clamp(14px, 4vw, 20px) 18px; }
+  h2 { margin: 0 0 10px; font: 700 18px/1.3 var(--f-body); }
+  .note { margin: 8px 0 0; font-size: 13px; line-height: 1.55; color: var(--muted); }
+
+  /* 전화 */
+  .calls { display: grid; gap: 8px; }
+  .call {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4px 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    color: inherit;
+    text-decoration: none;
+  }
+  .call:hover { background: var(--surface-2); }
+  .call:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+  .call b { font: 700 16px/1.3 var(--f-body); }
+  .call small { grid-column: 1; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+  .call .num { grid-row: 1 / span 2; grid-column: 2; padding: 9px 12px; border-radius: 99px; background: var(--surface-2); font: 700 13.5px/1 var(--f-head); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .call.big { border-color: transparent; background: var(--red); color: var(--red-ink); }
+  .call.big:hover { background: var(--red); filter: brightness(1.06); }
+  .call.big small { color: inherit; opacity: .85; }
+  .call.big .num { background: rgba(255, 255, 255, .22); font-size: 20px; padding: 10px 16px; }
+  @media (prefers-color-scheme: dark) { .call.big .num { background: rgba(0, 0, 0, .14); } }
+
+  /* 버튼 */
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    background: var(--surface);
+    color: var(--ink);
+    text-decoration: none;
+    font: 600 13.5px/1 var(--f-body);
+    cursor: pointer;
+  }
+  .btn:hover { background: var(--surface-2); }
+  .btn:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+  .btn.main { border-color: transparent; background: var(--band); color: #fff; }
+  @media (prefers-color-scheme: dark) { .btn.main { background: #e6ecf4; color: #13213a; } }
+
+  /* 내 위치 */
+  .loc { margin: 10px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--surface-2); font-size: 14px; }
+  .loc[hidden] { display: none; }
+  .loc b { font: 600 16px/1.4 var(--f-head); font-variant-numeric: tabular-nums; }
+  .loc p { margin: 0; }
+  .loc .dist { margin-top: 4px; font-size: 13px; color: var(--muted); }
+
+  /* 숙소 */
+  .lodge { padding: 12px 0; border-top: 1px solid var(--line); }
+  .lodge:first-of-type { border-top: 0; padding-top: 0; }
+  .lodge h3 { display: flex; align-items: center; gap: 8px; margin: 0; font: 700 16px/1.35 var(--f-body); }
+  .lodge h3 em { padding: 3px 8px; border-radius: 99px; background: var(--red); color: var(--red-ink); font: 700 11px/1.2 var(--f-body); font-style: normal; }
+  .lodge h3 em[hidden] { display: none; }
+  .lodge p { margin: 2px 0 0; font-size: 13.5px; color: var(--muted); }
+  .lodge .addr { color: var(--ink); }
+
+  /* 영어 한마디 */
+  .phr { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .phr button {
+    display: grid;
+    gap: 1px;
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: none;
+    color: inherit;
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+  }
+  .phr button:hover { background: var(--surface-2); }
+  .phr button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+  .phr b { font: 600 15.5px/1.35 var(--f-body); }
+  .phr small { font-size: 12.5px; color: var(--muted); }
+
+  ol.steps { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 14px; }
+  ol.steps li::marker { font-weight: 700; color: var(--red); }
+
+  /* 크게 보여주기 (기사·직원에게) */
+  .show {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 18px;
+    padding: calc(env(safe-area-inset-top) + 24px) max(22px, env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 24px) max(22px, env(safe-area-inset-left));
+    background: #fff;
+    color: #0b1424;
+  }
+  .show[hidden] { display: none; }
+  .show .big { margin: 0; font: 700 clamp(30px, 8.5vw, 56px)/1.18 var(--f-body); letter-spacing: -.01em; word-break: normal; overflow-wrap: anywhere; }
+  .show .small { margin: 0; font-size: 17px; color: #4a5668; }
+  .show button { align-self: flex-start; min-height: 46px; padding: 0 22px; border: 0; border-radius: 99px; background: #1f3a5f; color: #fff; font: 600 15px/1 var(--f-body); cursor: pointer; }
+  footer { color: var(--muted); font-size: 12.5px; }
+  footer p { margin: 0 0 4px; }
+</style>
+</head>
+<body>
+<header class="masthead gut">
+  <div class="in">
+    <nav class="nav" aria-label="다른 페이지">
+      <a class="back" href="index.html">← 동선 지도</a>
+      <a class="back" href="checklist.html">체크리스트</a>
+    </nav>
+    <h1><i></i>비상시</h1>
+    <p class="sub">인터넷이 없어도 열려요 · 번호를 누르면 바로 전화가 걸려요</p>
+  </div>
+</header>
+
+<main class="gut">
+  <div class="in" style="display:grid;gap:14px">
+
+    <section class="card" aria-labelledby="h-call">
+      <h2 id="h-call">📞 전화</h2>
+      <div class="calls">
+        <a class="call big" href="tel:911"><b>911 · 경찰·소방·구급차</b><small>무료 · 연결되면 "Korean"이라고만 말하고 기다리면 한국어 통역이 연결돼요</small><span class="num">911</span></a>
+        <a class="call" href="tel:+82232100404"><b>영사콜센터 (24시간 · 한국어)</b><small>사건사고·여권 분실 상담 · 주말·공휴일·밤에도 · 통화료 있음</small><span class="num">+82-2-3210-0404</span></a>
+        <a class="call" href="tel:+16466746000"><b>주뉴욕 총영사관</b><small>평일 9~12시, 13~17시 · 460 Park Ave 9층 (57가) · 근무시간 외엔 영사콜센터로</small><span class="num">646-674-6000</span></a>
+        <a class="call" href="tel:+12126399675"><b>뉴욕시 안내 (비긴급, 311)</b><small>택시 분실물 등 · 한국 폰에선 311 대신 이 번호로</small><span class="num">212-639-9675</span></a>
+      </div>
+      <p class="note">💳 카드를 잃어버리면 토스 앱 → 카드 → 분실 신고로 바로 정지할 수 있어요. 예비 카드 회사 번호는 카드 뒷면에 있어요.</p>
+    </section>
+
+    <section class="card" aria-labelledby="h-loc">
+      <h2 id="h-loc">📍 내 위치</h2>
+      <div class="btns" style="margin-top:0">
+        <button type="button" class="btn main" id="locBtn">내 위치 찾기</button>
+      </div>
+      <div class="loc" id="loc" hidden role="status" aria-live="polite">
+        <p id="locTxt"></p>
+        <p class="dist" id="locDist"></p>
+        <div class="btns" id="locBtns" hidden>
+          <a class="btn" id="locMap" href="#" target="_blank" rel="noopener">지도에서 보기</a>
+          <button type="button" class="btn" id="locShare">위치 보내기</button>
+          <button type="button" class="btn" id="locCopy">복사</button>
+        </div>
+      </div>
+      <p class="note">GPS라 인터넷이 없어도 돼요. 건물 안이나 지하에선 오래 걸리거나 안 잡힐 수 있어요. 위치 보내기는 카톡·문자로 동행이나 가족에게 보낼 때 쓰세요.</p>
+    </section>
+
+    <section class="card" aria-labelledby="h-home">
+      <h2 id="h-home">🏠 숙소로 가기</h2>
+      <div class="lodge" data-from="2026-12-27" data-to="2026-12-29">
+        <h3>우드사이드 숙소 <em hidden>오늘 숙소</em></h3>
+        <p>12/27 ~ 12/30 아침 · 61 St–Woodside역(7호선·LIRR) 근처 · 정확한 주소는 예약 확인서에</p>
+        <div class="btns">
+          <button type="button" class="btn main" data-show="Please take me to:|61 St–Woodside Station|Roosevelt Ave &amp; 61st St, Woodside, Queens|역 앞에서 내려 숙소까지 걸어가요">기사에게 보여주기</button>
+          <a class="btn" href="https://m.uber.com/ul/?action=setPickup&amp;pickup=my_location&amp;dropoff%5Blatitude%5D=40.7454&amp;dropoff%5Blongitude%5D=-73.9030&amp;dropoff%5Bnickname%5D=Woodside" target="_blank" rel="noopener">우버 부르기</a>
+          <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=40.7454,-73.9030&amp;travelmode=transit" target="_blank" rel="noopener">길안내</a>
+        </div>
+      </div>
+      <div class="lodge" data-from="2026-12-30" data-to="2027-01-02">
+        <h3>비스타 LIC <em hidden>오늘 숙소</em></h3>
+        <p class="addr">Vista LIC Hotel · 27-05 39th Ave, Long Island City, NY 11101</p>
+        <p>12/30 ~ 1/2 · 39 Av역(N·W) 도보 4분</p>
+        <div class="btns">
+          <button type="button" class="btn main" data-show="Please take me to:|Vista LIC Hotel|27-05 39th Ave, Long Island City, NY 11101|기사에게 보여주세요">기사에게 보여주기</button>
+          <a class="btn" href="https://m.uber.com/ul/?action=setPickup&amp;pickup=my_location&amp;dropoff%5Blatitude%5D=40.7544&amp;dropoff%5Blongitude%5D=-73.9357&amp;dropoff%5Bnickname%5D=Vista%20LIC%20Hotel&amp;dropoff%5Bformatted_address%5D=27-05%2039th%20Ave%2C%20Long%20Island%20City%2C%20NY%2011101" target="_blank" rel="noopener">우버 부르기</a>
+          <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=40.7544,-73.9357&amp;travelmode=transit" target="_blank" rel="noopener">길안내</a>
+        </div>
+      </div>
+      <p class="note">우버·길안내는 인터넷이 필요해요. 인터넷이 없으면 "기사에게 보여주기"로 옐로캡을 타세요 (카드 결제 돼요).</p>
+    </section>
+
+    <section class="card" aria-labelledby="h-say">
+      <h2 id="h-say">🗣 영어 한마디 <small style="font-size:12.5px;font-weight:500;color:var(--muted)">누르면 크게 보여요</small></h2>
+      <ul class="phr">
+        <li><button type="button" data-show="Please call 911.|911에 전화해 주세요"><b>Please call 911.</b><small>911에 전화해 주세요</small></button></li>
+        <li><button type="button" data-show="I need a Korean interpreter.|한국어 통역이 필요해요"><b>I need a Korean interpreter.</b><small>한국어 통역이 필요해요</small></button></li>
+        <li><button type="button" data-show="I lost my passport.|여권을 잃어버렸어요"><b>I lost my passport.</b><small>여권을 잃어버렸어요</small></button></li>
+        <li><button type="button" data-show="My phone / wallet was stolen.|폰·지갑을 도난당했어요"><b>My phone / wallet was stolen.</b><small>폰·지갑을 도난당했어요</small></button></li>
+        <li><button type="button" data-show="I need a doctor.|의사가 필요해요 (아파요)"><b>I need a doctor.</b><small>의사가 필요해요 (아파요)</small></button></li>
+        <li><button type="button" data-show="I'm lost. Can you help me get to this address?|길을 잃었어요. 이 주소로 가는 걸 도와주세요"><b>I'm lost. Can you help me get to this address?</b><small>길을 잃었어요. 이 주소로 가는 걸 도와주세요</small></button></li>
+        <li><button type="button" data-show="Where is the nearest restroom?|가장 가까운 화장실이 어디예요?"><b>Where is the nearest restroom?</b><small>가장 가까운 화장실이 어디예요?</small></button></li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="h-pass">
+      <h2 id="h-pass">🛂 여권을 잃어버리면</h2>
+      <ol class="steps">
+        <li>가까운 경찰서에서 <b>분실 신고서(Police report)</b> 받기</li>
+        <li><b>영사콜센터</b>(24시간)에 전화해서 상담</li>
+        <li>평일에 <b>총영사관</b> 방문 · 여권 사진 2장, 여권 사본, 귀국 항공권 챙기기 → 여행증명서 발급</li>
+      </ol>
+      <p class="note">1/1(금)은 공휴일이라 총영사관이 쉴 수 있어요. 여권 사본·사진은 여권과 따로 보관하세요.</p>
+    </section>
+
+    <section class="card" aria-labelledby="h-sick">
+      <h2 id="h-sick">🏥 아프거나 다치면</h2>
+      <ol class="steps">
+        <li>위급하면 <b>911</b> (구급차는 유료예요)</li>
+        <li>가벼우면 예약 없이 가는 <b>Urgent Care</b> (예: CityMD) · 응급실보다 훨씬 싸고 빨라요</li>
+        <li>영수증·진단서는 꼭 챙기기 (여행자보험 청구용)</li>
+      </ol>
+    </section>
+
+    <section class="card" aria-labelledby="h-lost">
+      <h2 id="h-lost">🧭 동행과 흩어지면</h2>
+      <ol class="steps">
+        <li>그 자리에서 기다리지 말고 <b>미리 정한 곳</b>으로</li>
+        <li>12/31 볼드랍: <b>NYPL 사자상 (5번가/41가)</b></li>
+        <li>폰 배터리를 아끼고, 위 "내 위치 → 위치 보내기"로 위치 공유</li>
+      </ol>
+    </section>
+
+    <footer>
+      <p>번호와 주소는 2026년 12월 기준이에요. 출발 전에 한 번 더 확인하세요.</p>
+    </footer>
+  </div>
+</main>
+
+<div class="show" id="show" hidden role="dialog" aria-modal="true" aria-label="크게 보기">
+  <div id="showBody"></div>
+  <button type="button" id="showClose">닫기</button>
+</div>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  // 오늘 숙소 표시 (기기 날짜 기준)
+  const today = new Date();
+  const ymd = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+  document.querySelectorAll('.lodge').forEach(el => {
+    const on = ymd >= el.dataset.from && ymd <= el.dataset.to;
+    el.querySelector('em').hidden = !on;
+  });
+
+  // 크게 보여주기: "큰 줄|큰 줄|…|작은 줄" (마지막 줄은 한국어 설명)
+  const show = $('#show');
+  let lastBtn = null;
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-show]');
+    if (!b) return;
+    const parts = b.dataset.show.split('|');
+    const small = parts.length > 1 ? parts.pop() : '';
+    $('#showBody').innerHTML = `${parts.map((t, i) => `<p class="big"${i ? ' style="margin-top:6px"' : ''}>${esc(t)}</p>`).join('')}${small ? `<p class="small" style="margin-top:14px">${esc(small)}</p>` : ''}`;
+    lastBtn = b;
+    show.hidden = false;
+    $('#showClose').focus();
+  });
+  const closeShow = () => { show.hidden = true; if (lastBtn) lastBtn.focus(); };
+  $('#showClose').addEventListener('click', closeShow);
+  show.addEventListener('click', e => { if (e.target === show) closeShow(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !show.hidden) closeShow(); });
+
+  // 내 위치
+  const LODGES = [
+    { name: '우드사이드 숙소', lat: 40.7454, lng: -73.9030 },
+    { name: '비스타 LIC', lat: 40.7544, lng: -73.9357 },
+  ];
+  const km = (a, b) => {
+    const R = 6371, r = x => x * Math.PI / 180;
+    const dLat = r(b.lat - a.lat), dLng = r(b.lng - a.lng);
+    const h = Math.sin(dLat / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(dLng / 2) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(h));
+  };
+  let here = null;
+  const out = $('#loc'), txt = $('#locTxt'), dist = $('#locDist'), btns = $('#locBtns');
+  const mapUrl = p => `https://www.google.com/maps/search/?api=1&query=${p.lat.toFixed(5)},${p.lng.toFixed(5)}`;
+  $('#locBtn').addEventListener('click', () => {
+    out.hidden = false;
+    btns.hidden = true;
+    dist.textContent = '';
+    if (!('geolocation' in navigator)) { txt.textContent = '이 브라우저에선 위치를 찾을 수 없어요.'; return; }
+    txt.textContent = '위치를 찾는 중… (밖에서 더 빨라요)';
+    navigator.geolocation.getCurrentPosition(pos => {
+      here = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+      txt.innerHTML = `<b>${here.lat.toFixed(5)}, ${here.lng.toFixed(5)}</b> · 오차 약 ${Math.round(pos.coords.accuracy)}m`;
+      dist.textContent = LODGES.map(l => `${l.name}까지 직선 ${km(here, l).toFixed(1)}km`).join(' · ');
+      $('#locMap').href = mapUrl(here);
+      btns.hidden = false;
+    }, err => {
+      txt.textContent = err.code === 1
+        ? '위치 권한이 꺼져 있어요. 설정에서 이 앱(사파리)의 위치 접근을 허용해 주세요.'
+        : '위치를 못 찾았어요. 창가나 밖으로 나가서 다시 눌러 주세요.';
+    }, { enableHighAccuracy: true, timeout: 25000, maximumAge: 60000 });
+  });
+  const shareText = () => `지금 여기 있어요: ${mapUrl(here)}`;
+  $('#locShare').addEventListener('click', async () => {
+    if (!here) return;
+    if (navigator.share) { try { await navigator.share({ title: '내 위치', text: shareText() }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+    copy();
+  });
+  const copy = async () => {
+    if (!here) return;
+    try { await navigator.clipboard.writeText(shareText()); $('#locCopy').textContent = '복사됨'; }
+    catch (e) { $('#locCopy').textContent = '복사 안 됨'; }
+    setTimeout(() => { $('#locCopy').textContent = '복사'; }, 1800);
+  };
+  $('#locCopy').addEventListener('click', copy);
+
+  if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+})();
+</script>
+</body>
+</html>
