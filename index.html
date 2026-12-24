@@ -866,6 +866,14 @@
   .near-walk { border-color: rgba(13, 148, 136, .45); }
   .near-walk .near-head { color: #0f9e8e; }
   .sc-walk .sc-label { fill: #0f9e8e; }
+  /* 화장실 */
+  .near-wc { border-color: rgba(3, 105, 161, .45); }
+  .near-wc .near-head { color: #0369a1; }
+  .sc-wc .sc-label { fill: #0369a1; }
+  @media (prefers-color-scheme: dark) {
+    .near-wc .near-head { color: #5cb3ea; }
+    .sc-wc .sc-label { fill: #5cb3ea; }
+  }
 
   /* ---------- 데스크톱: 왼쪽 사이드바 + 오른쪽 지도 ---------- */
   @media (min-width: 960px) {
@@ -992,6 +1000,7 @@ const GOOGLE_MAP_ID = 'DEMO_MAP_ID';
       nearby: [
         { name: 'Ess-a-Bagel (32가)', emoji: '🥯', memo: 'MSG 근처 · 일요일도 영업 (칙필레는 일요일 휴무)', lat: 40.7487, lng: -73.9893 },
         { name: '할랄 가이즈 (원조 카트)', emoji: '🧆', memo: 'MoMA 1블록 · 53가&6애비뉴 · 치킨/자이로 오버 라이스 (10시~새벽)', lat: 40.7618, lng: -73.9794 },
+        { name: 'SNFL 도서관 7층', emoji: '🚻', kind: 'wc', memo: '브라이언트파크 대각선 건너편 · 5번가/40가 · 1층에서 가방 검사 → 엘리베이터로 7층 · 무료 루프탑도 · 일요일 운영시간은 구글맵 확인', lat: 40.7517, lng: -73.9815 },
         { name: 'Super Fresh (우드사이드)', emoji: '🛒', memo: '숙소 근처 마트 · 24시간 · 샌드위치도 됨', lat: 40.7459, lng: -73.9018 },
         { name: 'Moa Coffee (우드사이드)', emoji: '☕', memo: '숙소 근처 카페 · 아침 커피·베이글 (7~19시)', lat: 40.7448, lng: -73.9034 },
       ],
@@ -1023,6 +1032,8 @@ const GOOGLE_MAP_ID = 'DEMO_MAP_ID';
         { name: 'Ess-a-Bagel (3번가)', emoji: '🥯', memo: '메트·센트럴파크 전후 아침', lat: 40.7542, lng: -73.9722 },
         { name: '칙필레 (8번가/43가)', emoji: '🐔', memo: '시카고 전후 극장가', lat: 40.7578, lng: -73.9896 },
         { name: 'Papaya King', emoji: '🌭', memo: '1932 아이코닉 핫도그(사인펠드) · 86가/3번가 · Met에서 조금 멀어요', lat: 40.7785, lng: -73.9536 },
+        { name: "M&M's World", emoji: '🚻', kind: 'wc', memo: '타임스스퀘어 48가/브로드웨이 · 3층 · 여자 화장실이 2칸뿐이라 줄 길어요 · 공연 전후', lat: 40.7601, lng: -73.9844 },
+        { name: '디즈니 스토어', emoji: '🚻', kind: 'wc', memo: '타임스스퀘어 45가/브로드웨이 · 2층 · M&M 줄 길면 여기로', lat: 40.7583, lng: -73.985 },
       ],
     },
     {
@@ -1058,6 +1069,8 @@ const GOOGLE_MAP_ID = 'DEMO_MAP_ID';
         { name: '스톤 스트리트', emoji: '🚶', kind: 'walk', memo: 'FiDi 자갈길 펍 거리 · 유럽 골목 감성 · 황소에서 도보 5분', lat: 40.7043, lng: -74.0102 },
         { name: '도이어스 St', emoji: '📸', kind: 'walk', memo: '차이나타운 굽은 골목 · 포토스팟 · Nom Wah 바로 앞', lat: 40.7144, lng: -73.9979 },
         { name: '브루클린 하이츠 프롬나드', emoji: '🌉', kind: 'walk', memo: '맨해튼 스카이라인 조망 산책로 · 덤보에서 도보', lat: 40.6977, lng: -73.9973 },
+        { name: '브루클린 브리지 파크 Pier 1', emoji: '🚻', kind: 'wc', memo: 'Breads Bakery 바로 뒤 · 새로 지어서 깨끗하고 넓어요 · 덤보에서 도보 5분', lat: 40.7027, lng: -73.9954 },
+        { name: '타임아웃 마켓 (덤보)', emoji: '🚻', kind: 'wc', memo: '1층 엘리베이터 옆 길로 쭉 들어가면 있어요 · 덤보 바로 옆', lat: 40.7036, lng: -73.9919 },
       ],
     },
     {
@@ -1098,6 +1111,9 @@ const GOOGLE_MAP_ID = 'DEMO_MAP_ID';
         { name: "Veniero's", emoji: '🍰', memo: '1894년 카놀리·이탈리안 페이스트리 · 이스트빌리지 · 밤 10~11시까지', lat: 40.7294, lng: -73.9845 },
         { name: "Artichoke Basille's", emoji: '🍕', memo: '거대 아티초크 크림 슬라이스 · 이스트빌리지 · 새벽 5시까지', lat: 40.7322, lng: -73.9838 },
         { name: '웨스트빌리지 자갈길', emoji: '🚶', kind: 'walk', memo: 'Grove Court·Bedford St·Perry St · 브라운스톤·Friends 건물', lat: 40.7323, lng: -74.0059 },
+        { name: 'SNFL 도서관 7층', emoji: '🚻', kind: 'wc', memo: '써밋에서 도보 5분 · 5번가/40가 · 1층에서 가방 검사 → 엘리베이터로 7층 · 무료 루프탑도', lat: 40.7517, lng: -73.9815 },
+        { name: '첼시마켓 지하 1층', emoji: '🚻', kind: 'wc', memo: '복잡하지 않아서 금방 찾아요 · 하이라인 16가(첼시마켓으로 내려가는 계단 옆)에도 있어요', lat: 40.7423, lng: -74.0055 },
+        { name: '허드슨 야드 쇼핑몰 2층', emoji: '🚻', kind: 'wc', memo: 'Vessel 바로 옆 · 블루보틀 근처 · 무료 테이블·의자, 따뜻하게 쉬기 좋아요 · 하이라인 30가(Vessel 쪽)에도 있어요 (겨울엔 닫혀 있을 수 있어요)', lat: 40.7537, lng: -74.0013 },
       ],
     },
     {
@@ -1157,6 +1173,9 @@ const GOOGLE_MAP_ID = 'DEMO_MAP_ID';
         { name: 'Lafayette (베이커리)', emoji: '🥐', memo: '바이럴 피스타치오 휠 크루아상 · 노호 · 밤 10시까지', lat: 40.7276, lng: -73.9937 },
         { name: '5번가 홀리데이 윈도우 · Saks', emoji: '🎄', kind: 'walk', memo: 'Saks 외벽 무료 라이트쇼(저녁)·록펠러 트리 건너편 · 611 5th Ave · 탑오브더록 옆', lat: 40.7581, lng: -73.9773 },
         { name: '소호 Greene St', emoji: '🚶', kind: 'walk', memo: '주철 건축·부티크 자갈길', lat: 40.7218, lng: -74.0021 },
+        { name: '블루밍데일즈 소호', emoji: '🚻', kind: 'wc', memo: 'Crosby St 쪽 입구 · 여자 화장실은 2~3층 · 1/1 영업시간 확인', lat: 40.722, lng: -73.9989 },
+        { name: 'T.J. Maxx 소호', emoji: '🚻', kind: 'wc', memo: '483 Broadway · 지하 1층 → 2층 내려가는 사이 · 붐비면 잠깐 막아둬요 · 소호 나이키·알로에도 있대요', lat: 40.7212, lng: -74.0004 },
+        { name: "M&M's World", emoji: '🚻', kind: 'wc', memo: "Ellen's 저녁 전후 · 3블록 · 3층 · 여자 화장실이 2칸뿐이라 줄 길어요", lat: 40.7601, lng: -73.9844 },
       ],
     },
     {
@@ -1216,15 +1235,20 @@ const GOOGLE_MAP_ID = 'DEMO_MAP_ID';
     return rows;
   }
 
+  // 참고 핀 종류별 색 (먹거리는 그날 색)
+  const NEAR_C = { walk: '#0d9488', wc: '#0369a1' };
+
   // "보이면 먹기" — 동선과 무관한 참고 먹거리 (메모 + 지도 점선 핀)
   function nearbyHtml(day) {
     if (!day.nearby || !day.nearby.length) return '';
     const row = n => `<li><span class="near-emo">${n.emoji || '📍'}</span><span class="near-txt"><b>${esc(n.name)}</b>${n.memo ? `<span>${esc(n.memo)}</span>` : ''}</span></li>`;
-    const eats = day.nearby.filter(n => n.kind !== 'walk');
+    const eats = day.nearby.filter(n => !NEAR_C[n.kind]);
     const walks = day.nearby.filter(n => n.kind === 'walk');
+    const wcs = day.nearby.filter(n => n.kind === 'wc');
     let out = '';
     if (eats.length) out += `<div class="near-note"><p class="near-head">👀 보이면 먹기 <em>동선과 무관 · 지도엔 점선 핀</em></p><ul class="near-list">${eats.map(row).join('')}</ul></div>`;
     if (walks.length) out += `<div class="near-note near-walk"><p class="near-head">🚶 걸어볼 길 <em>동선 근처 · 지도엔 점선 핀</em></p><ul class="near-list">${walks.map(row).join('')}</ul></div>`;
+    if (wcs.length) out += `<div class="near-note near-wc"><p class="near-head">🚻 화장실 <em>무료 · 지도엔 파란 점선 핀</em></p><ul class="near-list">${wcs.map(row).join('')}</ul></div>`;
     return out;
   }
 
@@ -1973,8 +1997,8 @@ const GOOGLE_MAP_ID = 'DEMO_MAP_ID';
   }
   function nearbyPin(nb, color) {
     const el = document.createElement('div');
-    el.className = 'mk mk-near' + (nb.kind === 'walk' ? ' mk-walk' : '');
-    el.style.setProperty('--c', nb.kind === 'walk' ? '#0d9488' : color);
+    el.className = 'mk mk-near' + (nb.kind ? ` mk-${nb.kind}` : '');
+    el.style.setProperty('--c', NEAR_C[nb.kind] || color);
     el.innerHTML = `<div class="mk-pin">${nb.emoji || '📍'}</div><span class="mk-tag">${esc(nb.name)}</span>`;
     return el;
   }
@@ -2284,6 +2308,13 @@ const GOOGLE_MAP_ID = 'DEMO_MAP_ID';
         s += `<path d="M-5 -4.5L5 0L-5 4.5z" fill="${lineC}" transform="translate(${f(x1 + (x2 - x1) * .55)} ${f(y1 + (y2 - y1) * .55)}) rotate(${f(ang)})"/>`;
       }
 
+      // 참고 핀 (보이면 먹기·걸어볼 길·화장실) — 경로선에 연결하지 않고 위치만. 번호 핀에 가리도록 먼저 그림
+      (day.nearby || []).forEach((nb) => {
+        const [x, y, off] = clamp(P(nb));
+        const nc = NEAR_C[nb.kind] || day.color[0];
+        s += `<g class="sc-mk sc-near${nb.kind ? ` sc-${nb.kind}` : ''}" transform="translate(${f(x)} ${f(y)})"><g class="sc-in"><circle r="11" class="sc-near-pin" stroke="${nc}"/><text class="sc-near-emo" dy=".35em">${nb.emoji || '📍'}</text></g>${label(x, nb.name, off ? ` ${off}` : '')}</g>`;
+      });
+
       lodges.forEach(l => {
         const [x, y, off] = lodXY.get(l.id);
         s += `<g class="sc-mk${off ? ' is-off' : ''}" data-key="l-${l.id}" transform="translate(${f(x)} ${f(y)})">
@@ -2300,13 +2331,6 @@ const GOOGLE_MAP_ID = 'DEMO_MAP_ID';
              <circle cx="13" cy="-13" r="8.5" fill="${day.color[0]}" class="sc-pin"/><text class="sc-badge-num" x="13" y="-13" dy=".35em">${i + 1}</text>`
           : `<circle r="13" fill="${day.color[0]}" class="sc-pin"/><text class="sc-num" dy=".35em">${st.airport ? '✈' : (i + 1)}</text>`;
         s += `<g class="sc-mk${off ? ' is-off' : ''}" data-key="s${i}" transform="translate(${f(x)} ${f(y)})"><g class="sc-in">${pin}</g>${label(x, st.short, off ? ` ${off}` : '')}</g>`;
-      });
-
-      // "보이면 먹기" 참고 핀 — 경로선에 연결하지 않고 위치만 (점선 테두리 + 이모지)
-      (day.nearby || []).forEach((nb) => {
-        const [x, y, off] = clamp(P(nb));
-        const nc = nb.kind === 'walk' ? '#0d9488' : day.color[0];
-        s += `<g class="sc-mk sc-near${nb.kind === 'walk' ? ' sc-walk' : ''}" transform="translate(${f(x)} ${f(y)})"><g class="sc-in"><circle r="11" class="sc-near-pin" stroke="${nc}"/><text class="sc-near-emo" dy=".35em">${nb.emoji || '📍'}</text></g>${label(x, nb.name, off ? ` ${off}` : '')}</g>`;
       });
 
       // 축척 막대 (오른쪽 위)
