@@ -911,6 +911,59 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; }
   }
+  /* 🕐 지금 바 */
+  .now-bar { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; padding: 10px 10px 10px 12px; border: 1px solid color-mix(in srgb, var(--ct, var(--c)) 35%, var(--line)); border-radius: 14px; background: color-mix(in srgb, var(--ct, var(--c)) 9%, var(--surface)); }
+  .now-txt { flex: 1; min-width: 0; display: grid; gap: 3px; }
+  .now-main { font-size: 13.5px; line-height: 1.4; color: var(--ink); word-break: keep-all; }
+  .now-main b { font-weight: 700; color: var(--ct, var(--c)); }
+  .now-clock { font-size: 11.5px; line-height: 1.35; color: var(--muted); font-variant-numeric: tabular-nums; word-break: keep-all; }
+  .now-clock b { font-weight: 600; color: var(--ink); }
+  .now-tip { flex: none; min-height: 38px; padding: 0 12px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); color: var(--ink); font: 600 12.5px/1 var(--f-body); cursor: pointer; white-space: nowrap; }
+  .now-go { margin-left: 4px; padding: 4px 10px; border: 0; border-radius: 99px; background: var(--ct, var(--c)); color: #fff; font: 600 12px/1.3 var(--f-body); cursor: pointer; }
+  .now-pill { display: inline-block; margin-left: 7px; padding: 2px 7px; border-radius: 99px; background: var(--ct, var(--c)); color: #fff; font: 700 10.5px/1.3 var(--f-body); letter-spacing: 0; vertical-align: 1px; }
+  .row.is-now .now-pill { background: none; color: var(--ct, var(--c)); box-shadow: inset 0 0 0 1px var(--ct, var(--c)); }
+  .row.is-next .row-btn { background: color-mix(in srgb, var(--ct, var(--c)) 8%, transparent); }
+  @media (prefers-color-scheme: dark) { .now-go, .now-pill { color: #0c1420; } }
+  /* 🎒 오늘 챙길 것 */
+  .bring-note { margin-top: 12px; }
+  .bring-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .bring-chip { min-height: 32px; padding: 5px 11px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); color: var(--ink); font: 500 12.5px/1.35 var(--f-body); text-align: left; word-break: keep-all; cursor: pointer; }
+  .bring-chip.is-done { border-style: dashed; background: transparent; color: var(--muted); text-decoration: line-through; }
+  .bring-chip.is-done::before { content: "✓ "; display: inline; color: var(--ct, var(--c)); font-weight: 700; }
+  /* 💵 팁·세금 계산기 */
+  .tip-sheet { position: fixed; inset: 0; z-index: 2000; display: flex; justify-content: center; align-items: flex-start; padding: max(16px, env(safe-area-inset-top)) 12px 24px; overflow-y: auto; }
+  .tip-back { position: fixed; inset: 0; background: rgba(8, 15, 28, .55); }
+  .tip-card { position: relative; width: 100%; max-width: 420px; padding: 16px; border-radius: 18px; background: var(--surface); color: var(--ink); box-shadow: 0 20px 50px rgba(0, 0, 0, .35); font-family: var(--f-body); }
+  .tip-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .tip-head h3 { margin: 0; font: 700 17px/1.2 var(--f-head); }
+  .tip-x { width: 36px; height: 36px; border: 0; border-radius: 50%; background: var(--surface-2); color: var(--ink); font-size: 20px; line-height: 1; cursor: pointer; }
+  .tip-amt { display: flex; align-items: center; gap: 6px; padding: 0 14px; border: 2px solid var(--line); border-radius: 14px; background: var(--bg); }
+  .tip-amt:focus-within { border-color: var(--focus); }
+  .tip-amt span { font: 700 22px/1 var(--f-head); color: var(--muted); }
+  .tip-amt input { flex: 1; min-width: 0; height: 52px; border: 0; outline: none; background: none; color: var(--ink); font: 700 26px/1 var(--f-head); }
+  .tip-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 10px; padding: 3px; border-radius: 12px; background: var(--surface-2); }
+  .tip-seg button { min-height: 36px; border: 0; border-radius: 9px; background: none; color: var(--muted); font: 600 12.5px/1.2 var(--f-body); cursor: pointer; }
+  .tip-seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+  .tip-lab { margin: 12px 0 6px; font: 600 12px/1 var(--f-body); color: var(--muted); }
+  .tip-pcts { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+  .tip-pcts button { min-height: 40px; padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font: 700 14px/1 var(--f-head); cursor: pointer; }
+  .tip-pcts button[aria-pressed="true"] { border-color: var(--lodge); background: var(--lodge); color: #fff; }
+  .tip-people { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: 13px; color: var(--muted); }
+  .tip-people button { width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink); font-size: 18px; line-height: 1; cursor: pointer; }
+  .tip-people span:first-child { margin-right: auto; }
+  .tip-people b { min-width: 1.4em; text-align: center; font: 700 17px/1 var(--f-head); color: var(--ink); }
+  .tip-out { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; margin: 14px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--surface-2); font-size: 13.5px; font-variant-numeric: tabular-nums; }
+  .tip-out dt { color: var(--muted); }
+  .tip-out dt small { font-size: 11px; opacity: .8; }
+  .tip-out dd { margin: 0; text-align: right; font-weight: 600; }
+  .tip-out dd small { font-weight: 500; color: var(--muted); }
+  .tip-out .tip-total { padding-top: 6px; border-top: 1px solid var(--line); font: 700 20px/1.2 var(--f-head); color: var(--ink); }
+  .tip-out .tip-each { font: 700 16px/1.2 var(--f-head); }
+  .tip-rate { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+  .tip-rate input { width: 76px; height: 34px; padding: 0 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font: 600 16px/1 var(--f-body); text-align: right; }
+  .tip-rate span { font-size: 11px; opacity: .8; }
+  .tip-notes { margin: 12px 0 0; padding-left: 18px; font-size: 12px; line-height: 1.55; color: var(--muted); word-break: keep-all; }
+  .tip-notes b { color: var(--ink); }
 </style>
 </head>
 <body>
@@ -996,6 +1049,7 @@ const GOOGLE_MAP_ID = 'DEMO_MAP_ID';
         ['열차 고르기', 'Penn Station·Grand Central 방면 중 정차역에 Woodside가 있는 열차 · ⚠️ Atlantic Terminal(브루클린) 방면은 우드사이드에 안 가요 · 승강장에서 앱 표 Activate 후 탑승 (타고 나서 하면 벌금)'],
         ['우드사이드역 → 숙소', '개찰구 없이 그냥 나가면 돼요 (표는 열차 안에서 차장이 검사) · 숙소까지 도보'],
       ] },
+      bring: ["🛂 여권", "🎟 닉스 표 (Ticketmaster 앱 → Wallet)", "🚆 TrainTime 앱 · 컨택리스 카드", "👜 작은 크로스백만 (MSG 가방 X)", "🔑 숙소 주소·체크인 방법 캡처", "🔋 보조배터리 (기내)", "🎞 울트라맥스 장전 · 공항 손검사 요청"],
       meals: [
         ['아침', '기내식'],
         ['점심', '브라이언트파크 윈터빌리지 노점 (12:30) · 대안: 할랄 가이즈 (MoMA 1블록)'],
@@ -1028,6 +1082,7 @@ const GOOGLE_MAP_ID = 'DEMO_MAP_ID';
         { t: '18:00', name: 'Shake Shack (극장가)', memo: '🍔 공연 전 저녁 · 뉴욕 탄생 버거·셰이크 · 8번가/44가 · 연말이라 줄 길어요 → Shake Shack 앱으로 미리 주문', short: 'Shake Shack', lat: 40.7584, lng: -73.9892 },
         { t: '19:00', name: '시카고 @ 앰배서더 시어터', memo: '~21:30 · 2시간 30분(인터미션 포함) · 219 W 49th St · 18:40까지 입장 · 외투 맡길 곳 없어서 무릎에 · 공연 중 촬영 금지', short: '앰배서더 시어터', lat: 40.7613, lng: -73.9851 },
       ],
+      bring: ["☂️ 우산 (예보 확인)", "🎫 메트 도슨트 바우처", "🎭 시카고 티켓 · 18:40까지 입장", "🍔 Shake Shack 앱으로 미리 주문", "🎞 800T ① 챙기기 (16:15쯤 교체)", "🧣 넥워머·장갑 (공연 끝나면 밤)"],
       meals: [
         ['아침', 'Moa Coffee 우드사이드 (08:30) · 도슨트 시간 맞추게 숙소 근처에서'],
         ['점심', '메트 안 The Eatery (13:00 · 1층)'],
@@ -1063,6 +1118,7 @@ const GOOGLE_MAP_ID = 'DEMO_MAP_ID';
         { t: '17:00', name: '도미노 파크', memo: '🌉 윌리엄스버그 강변 · 해 진 뒤 맨해튼 야경 · 윌리엄스버그 다리 조명 · 피터루거까지 도보 10분', short: '도미노 파크', lat: 40.7141, lng: -73.9683 },
         { t: '18:15', name: '피터루거 스테이크하우스', memo: '🥩 18:15 예약 완료 · 1887년 뉴욕 최고 명성 · 동행과 2인 포션 · 해외 신용카드 X → 현금(2인 $250~300) 또는 미국 직불카드', short: '피터루거', lat: 40.7099, lng: -73.9625 },
       ],
+      bring: ["💵 현금 (Nom Wah ~$40 · 피터루거 ~$140)", "☂️ 우산 · 모자 달린 겉옷", "🧣 넥워머·비니·장갑 (강바람)", "🧦 여벌 양말", "🎞 포트라 ① · 카메라 지퍼백", "🥩 피터루거 18:15 예약 확인"],
       meals: [
         ['아침', 'Ess-a-Bagel 월가 (10:15) · 페리 타기 전'],
         ['점심', 'Nom Wah Tea Parlor (13:15) · 저녁 위해 가볍게'],
@@ -1102,6 +1158,7 @@ const GOOGLE_MAP_ID = 'DEMO_MAP_ID';
         { t: '17:40', name: '카츠 델리카트슨', memo: '🥪 저녁 · 파스트라미 샌드위치 성지(1888년) · 줄 30~60분 · 입구에서 1인 1장 종이 티켓 → 주문할 때마다 표시, 나갈 때 계산 (잃어버리면 $50) · 고기 써는 직원 팁 통에 $1~2 넣으면 맛보기 한 점', short: '카츠', lat: 40.7223, lng: -73.9874 },
         { t: '19:15', name: "McSorley's Old Ale House", memo: "🍺 1854년 역사적 펍 · 맥주는 'light'·'dark' 두 가지뿐, 주문하면 작은 잔 두 잔씩 · 현금만 · 여권 필수(21세 확인) · 그 뒤는 자유, 22:30엔 숙소로(다음 날 볼드랍)", short: "McSorley's", lat: 40.7287, lng: -73.9896 },
       ],
+      bring: ["🧳 캐리어 전부 (우드사이드 체크아웃)", "🎟 써밋 티켓 (10:30)", "🛂 여권 (McSorley's 21세 확인)", "💵 $1·$5 (카츠 팁 · McSorley's 현금)", "🛍 장바구니 (Trader Joe's)", "🎞 포트라 ②"],
       meals: [
         ['아침', 'No Stress Coffee 코트스퀘어 (09:30) · 포장해서 7호선'],
         ['점심', '첼시마켓 Los Tacos No.1 (12:30)'],
@@ -1135,6 +1192,7 @@ const GOOGLE_MAP_ID = 'DEMO_MAP_ID';
         { t: '09:00', name: 'City Acres Market (아침·간식)', memo: '🥪 숙소에서 도보 8분 (퀸즈플라자 사우스) · 에그샌드위치로 아침 + 안에서 먹을 샌드위치·간식·물 · 7~23시', short: 'City Acres', lat: 40.7491, lng: -73.9382 },
         { t: '10:00', name: '타임스스퀘어 볼드랍', memo: '10시 진입 ~ 자정 · ⚠️ 백팩·큰 가방·우산 반입 불가 · 재입장 X · 화장실 없음 · 핫팩·방한 필수 · 🏠 자정 후엔 동쪽(6번가 → 5번가)으로 걸어 빠지기: 40가대면 5 Av역(7호선) → 퀸즈보로플라자, 50가대면 5 Av/53 St역(E) → 퀸즈플라자 · 타임스스퀘어역·49가역은 피하기 · 흩어지면 NYPL 사자상(5번가/41가) 앞에서 만나기', short: '타임스스퀘어', lat: 40.7580, lng: -73.9855 },
       ],
+      bring: ["🚫 가방 X · 주머니만", "🔥 핫팩 넉넉히 (붙이는 것·발)", "🔋 보조배터리 + 짧은 케이블", "🍫 간식 · 물 조금", "🎞 800T ② 안주머니에", "🧥 롱패딩 · 방한 부츠", "🌧 우비 (우산 반입 X)", "🚻 나가기 전 화장실"],
       meals: [
         ['아침', 'City Acres Market (09:00) · 에그샌드위치'],
         ['안에서', '음식 사기 어려워요 → City Acres에서 샌드위치·에너지바·물 챙겨 가기'],
@@ -1165,6 +1223,7 @@ const GOOGLE_MAP_ID = 'DEMO_MAP_ID';
         { t: '15:30', name: '탑오브더록', memo: '노을 ~ 야경', short: '탑오브더록', lat: 40.7593, lng: -73.9794 },
         { t: '17:45', name: "Ellen's Stardust Diner (저녁)", memo: '🎤 마지막 저녁 · 노래하는 웨이터(브로드웨이 지망생) · 1/1도 영업(7~24시) · 예약 없이 줄 서요 · 브로드웨이/51가 · 돌아가서 짐 싸기', short: "Ellen's", lat: 40.7618, lng: -73.9835 },
       ],
+      bring: ["🎟 탑오브더록 15:30", "🧤 장갑·비니 (전망대 야외)", "🛍 쇼핑백 줄이기 (탑오브더록 큰 가방 X)", "✈️ 대한항공 온라인 체크인 · JFK 터미널 확인", "🚗 내일 06:00 우버 예약 확인", "🧳 저녁에 짐 싸기 (액체류는 위탁)"],
       meals: [
         ['브런치', 'Court Square Diner (11:00)'],
         ['간식', '소호 Prince Street Pizza 또는 Dominique Ansel 크로넛'],
@@ -1198,6 +1257,7 @@ const GOOGLE_MAP_ID = 'DEMO_MAP_ID';
         { t: '07:15', name: 'JFK 공항', memo: '✈️ 10:30 출발 → 인천 1/3(일) 16:15 도착 · 3시간 넘게 여유 있게 도착', short: 'JFK', airport: true, lat: 40.6413, lng: -73.7781,
           via: 'DRIVING', alt: 'TRANSIT', legNote: '우버 (LIC→JFK 약 35분) · 10:30 KE 출발' },
       ],
+      bring: ["🛂 여권", "🎞 필름은 기내 가방 · 손검사 요청", "🔋 보조배터리 기내", "🧥 패딩 입고 타기", "🔌 충전기·어댑터 챙겼는지"],
       meals: [
         ['아침', 'JFK 공항에서 · 06:00엔 숙소 근처에 문 연 곳이 없어요'],
       ],
@@ -1314,6 +1374,200 @@ const GOOGLE_MAP_ID = 'DEMO_MAP_ID';
     say(ok === list.length ? `완료 · 경로 ${ok}개를 저장했어요. 이제 인터넷 없이도 보여요.` : `경로 ${ok}/${list.length}개 저장 · 나머지는 경로 정보가 없거나 저장 공간이 부족해요.`);
     refreshLegs(DAYS[state.idx]);
   }
+
+
+  /* ------------------------------------------------------------------
+   * 🕐 지금 — 뉴욕·한국 시계와 다음 일정 (폰 시계로 계산, 인터넷 필요 없음)
+   * 주소 끝에 ?now=2026-12-29T13:20 을 붙이면 그 뉴욕 시각으로 미리 볼 수 있어요
+   * ------------------------------------------------------------------ */
+  const NOW_TEST = (() => {
+    const m = /[?&]now=(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)/.exec(location.search);
+    return m ? Date.UTC(+m[1], m[2] - 1, +m[3], +m[4] + 5, +m[5]) : 0; // 여행 기간 뉴욕은 UTC-5
+  })();
+  const TZ_FMT = {};
+  function zoned(tz, at) {
+    const f = TZ_FMT[tz] || (TZ_FMT[tz] = new Intl.DateTimeFormat('en-US', {
+      timeZone: tz, year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }));
+    const o = {};
+    f.formatToParts(at).forEach(x => { if (x.type !== 'literal') o[x.type] = Number(x.value); });
+    return { y: o.year, m: o.month, d: o.day, H: o.hour % 24, M: o.minute,
+      dow: '일월화수목금토'[new Date(Date.UTC(o.year, o.month - 1, o.day)).getUTCDay()] };
+  }
+  function tripNow() {
+    const at = new Date(NOW_TEST || Date.now());
+    const ny = zoned('America/New_York', at), kr = zoned('Asia/Seoul', at);
+    let y = ny.y, m = ny.m, d = ny.d, min = ny.H * 60 + ny.M;
+    if (ny.H < 4) { // 새벽 4시 전은 전날 일정의 연장 (12/31 자정 귀가 등)
+      const p = new Date(Date.UTC(y, m - 1, d - 1));
+      y = p.getUTCFullYear(); m = p.getUTCMonth() + 1; d = p.getUTCDate(); min += 1440;
+    }
+    return { ny, kr, min, idx: DAYS.findIndex(x => x.y === y && x.m === m && x.d === d) };
+  }
+  // 그날 시간표 (자정을 넘기는 시각은 +24시간)
+  function dayTimeline(day) {
+    const out = [];
+    buildRows(day).forEach(r => {
+      if (r.kind === 'stop' && r.t) out.push({ key: r.key, t: r.t, name: r.short || r.name });
+      else if (r.kind === 'lodge' && r.role === 'to' && day.back) out.push({ key: r.key, t: day.back, name: '숙소로', last: true });
+    });
+    let prev = -1;
+    out.forEach(x => {
+      const [h, mm] = x.t.split(':').map(Number);
+      let v = h * 60 + mm;
+      if (prev >= 0 && v < prev - 360) v += 1440;
+      x.min = v; prev = v;
+    });
+    return out;
+  }
+  const fmtLeft = n => n < 1 ? '곧' : n < 60 ? `${n}분 후` : `${Math.floor(n / 60)}시간${n % 60 ? ` ${n % 60}분` : ''} 후`;
+  function nowInner(i) {
+    const tn = tripNow();
+    let main;
+    if (tn.idx === i) {
+      const next = dayTimeline(DAYS[i]).find(x => x.min > tn.min);
+      main = next ? `다음 <b>${next.t} ${esc(next.name)}</b> · ${fmtLeft(next.min - tn.min)}` : '오늘 일정 끝 · 푹 쉬세요';
+    } else if (tn.idx >= 0) {
+      const d = DAYS[tn.idx];
+      main = `오늘은 ${d.m}/${d.d}(${d.dow}) <button type="button" class="now-go" data-go="${tn.idx}">오늘 일정 보기</button>`;
+    } else {
+      const f = DAYS[0];
+      const dd = Math.round((Date.UTC(f.y, f.m - 1, f.d) - Date.UTC(tn.kr.y, tn.kr.m - 1, tn.kr.d)) / 864e5);
+      main = dd > 0 ? `출발까지 <b>D-${dd}</b> · 12/27(일) 08:40 인천 출발`
+        : dd === 0 ? '<b>출발 D-DAY</b> · 08:40 인천 출발' : '여행 끝 · 수고했어요';
+    }
+    const clock = `🗽 뉴욕 <b>${tn.ny.m}/${tn.ny.d}(${tn.ny.dow}) ${pad2(tn.ny.H)}:${pad2(tn.ny.M)}</b> · 🇰🇷 한국 ${tn.kr.m}/${tn.kr.d} ${pad2(tn.kr.H)}:${pad2(tn.kr.M)}`;
+    return `<div class="now-txt"><span class="now-main">${main}</span><span class="now-clock">${clock}</span></div>
+      <button type="button" class="now-tip" data-tip>💵 팁·세금</button>`;
+  }
+  const nowHtml = i => `<div class="now-bar" id="nowBar">${nowInner(i)}</div>`;
+  // 일정 줄에 "지금"·"다음" 표시
+  function markNow(i) {
+    panel.querySelectorAll('.now-pill').forEach(x => x.remove());
+    panel.querySelectorAll('.row.is-now, .row.is-next').forEach(r => r.classList.remove('is-now', 'is-next'));
+    const tn = tripNow();
+    if (tn.idx !== i) return;
+    const tl = dayTimeline(DAYS[i]);
+    const ni = tl.findIndex(x => x.min > tn.min);
+    if (ni < 0) return;
+    const pill = (x, cls, txt) => {
+      // 출발·복귀 숙소가 같으면 같은 key가 두 줄 → 복귀는 마지막 줄
+      const row = [...panel.querySelectorAll(`.row[data-key="${x.key}"]`)][x.last ? 'pop' : 'shift']();
+      const at = row && row.querySelector('.row-time');
+      if (!at) return;
+      row.classList.add(cls);
+      at.insertAdjacentHTML('beforeend', `<span class="now-pill">${txt}</span>`);
+    };
+    if (ni > 0) pill(tl[ni - 1], 'is-now', '지금');
+    pill(tl[ni], 'is-next', `다음 · ${fmtLeft(tl[ni].min - tn.min)}`);
+  }
+  function updateNow() {
+    const bar = $('#nowBar');
+    if (bar) bar.innerHTML = nowInner(state.idx);
+    markNow(state.idx);
+  }
+  setInterval(updateNow, 30000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) updateNow(); });
+
+  // 🎒 오늘 챙길 것 — 누르면 체크 (이 기기에 저장)
+  const BRING_KEY = 'nyc-bring-v1';
+  const bringGet = () => { try { return JSON.parse(localStorage.getItem(BRING_KEY)) || {}; } catch (e) { return {}; } };
+  function bringHtml(day) {
+    if (!day.bring) return '';
+    const k = `${day.m}-${day.d}`, done = new Set(bringGet()[k] || []);
+    const n = day.bring.filter((_, j) => done.has(j)).length;
+    return `<div class="film-note bring-note" data-day="${k}"><p class="near-head">🎒 오늘 챙길 것 <em class="bring-count">${n}/${day.bring.length} · 누르면 체크</em></p>
+      <ul class="bring-list">${day.bring.map((t, j) => `<li><button type="button" class="bring-chip${done.has(j) ? ' is-done' : ''}" data-b="${j}" aria-pressed="${done.has(j)}">${esc(t)}</button></li>`).join('')}</ul></div>`;
+  }
+  function toggleBring(chip) {
+    const box = chip.closest('.bring-note'), k = box.dataset.day, j = Number(chip.dataset.b);
+    const all = bringGet(), set = new Set(all[k] || []);
+    set.has(j) ? set.delete(j) : set.add(j);
+    all[k] = [...set];
+    try { localStorage.setItem(BRING_KEY, JSON.stringify(all)); } catch (e) { /* 무시 */ }
+    const on = set.has(j);
+    chip.classList.toggle('is-done', on);
+    chip.setAttribute('aria-pressed', String(on));
+    box.querySelector('.bring-count').textContent = `${set.size}/${box.querySelectorAll('.bring-chip').length} · 누르면 체크`;
+  }
+
+  // 💵 팁·세금 계산기 (뉴욕시 판매세 8.875%)
+  const TAX = 0.08875, TIP_KEY = 'nyc-tip-v1';
+  const tip = Object.assign({ base: 'pre', pct: 20, ppl: 1, rate: 1350 }, (() => { try { return JSON.parse(localStorage.getItem(TIP_KEY)) || {}; } catch (e) { return {}; } })());
+  let tipFrom = null;
+  const usd = n => '$' + n.toFixed(2);
+  const won = n => (Math.round(n * tip.rate / 100) * 100).toLocaleString('ko-KR') + '원';
+  function tipSave() { try { localStorage.setItem(TIP_KEY, JSON.stringify({ base: tip.base, pct: tip.pct, ppl: tip.ppl, rate: tip.rate })); } catch (e) { /* 무시 */ } }
+  function tipCalc() {
+    const el = $('#tipSheet');
+    el.querySelectorAll('[data-base]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.base === tip.base)));
+    el.querySelectorAll('[data-pct]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.pct) === tip.pct)));
+    $('#tipPpl').textContent = tip.ppl;
+    const v = parseFloat(($('#tipAmt').value || '').replace(/[^0-9.]/g, '')) || 0;
+    const pre = tip.base === 'pre' ? v : v / (1 + TAX);
+    const tax = pre * TAX, tp = pre * tip.pct / 100, total = pre + tax + tp;
+    const each = tip.ppl > 1 ? `<dt>1인 (${tip.ppl}명)</dt><dd class="tip-each">${usd(total / tip.ppl)}</dd>` : '';
+    $('#tipOut').innerHTML = `
+      <dt>메뉴 가격 (세금 전)</dt><dd>${usd(pre)}</dd>
+      <dt>세금 8.875%</dt><dd>${usd(tax)}</dd>
+      <dt>팁 ${tip.pct}% <small>세금 전 기준</small></dt><dd>${usd(tp)}</dd>
+      <dt class="tip-total">합계</dt><dd class="tip-total">${usd(total)}</dd>${each}
+      <dt>원화로 약</dt><dd>${won(total)}${tip.ppl > 1 ? ` <small>(1인 ${won(total / tip.ppl)})</small>` : ''}</dd>`;
+  }
+  function tipOpen(from) {
+    tipFrom = from || null;
+    let el = $('#tipSheet');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'tipSheet';
+      el.className = 'tip-sheet';
+      el.innerHTML = `<div class="tip-back" data-close></div>
+        <section class="tip-card" role="dialog" aria-modal="true" aria-labelledby="tipTitle">
+          <header class="tip-head"><h3 id="tipTitle">💵 팁·세금 계산</h3><button type="button" class="tip-x" data-close aria-label="닫기">×</button></header>
+          <label class="tip-amt"><span>$</span><input id="tipAmt" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off" aria-label="금액 (달러)"></label>
+          <div class="tip-seg" role="group" aria-label="입력한 금액의 종류">
+            <button type="button" data-base="pre">메뉴 가격 (세금 전)</button>
+            <button type="button" data-base="post">세금 포함 금액</button>
+          </div>
+          <p class="tip-lab">팁</p>
+          <div class="tip-pcts">${[0, 10, 15, 18, 20, 22].map(n => `<button type="button" data-pct="${n}">${n}%</button>`).join('')}</div>
+          <div class="tip-people"><span>나눠 낼 인원</span><button type="button" data-ppl="-1" aria-label="한 명 빼기">−</button><b id="tipPpl">1</b><span>명</span><button type="button" data-ppl="1" aria-label="한 명 더하기">+</button></div>
+          <dl class="tip-out" id="tipOut"></dl>
+          <label class="tip-rate">환율 1달러 = <input id="tipRate" type="text" inputmode="numeric" aria-label="환율 (원)"> 원 <span>직접 고칠 수 있어요</span></label>
+          <ul class="tip-notes">
+            <li>팁은 <b>세금 빼고</b> 계산하는 게 보통이에요. 식당 18~20%, 바는 한 잔에 $1~2.</li>
+            <li>영수증에 <b>Gratuity</b>나 <b>Service charge</b>가 이미 붙어 있으면 팁을 또 낼 필요 없어요.</li>
+            <li>카드 영수증은 <b>Tip</b> 칸에 팁, <b>Total</b> 칸에 합계를 쓰고 서명해요.</li>
+            <li>카운터에서 주문하는 곳은 단말기에 팁 화면이 떠도 안 줘도 되고, 주면 10% 안팎이에요.</li>
+          </ul>
+        </section>`;
+      document.body.appendChild(el);
+      el.addEventListener('click', e => {
+        if (e.target.closest('[data-close]')) { tipClose(); return; }
+        const b = e.target.closest('[data-base]'), p = e.target.closest('[data-pct]'), n = e.target.closest('[data-ppl]');
+        if (b) tip.base = b.dataset.base;
+        else if (p) tip.pct = Number(p.dataset.pct);
+        else if (n) tip.ppl = Math.min(12, Math.max(1, tip.ppl + Number(n.dataset.ppl)));
+        else return;
+        tipSave(); tipCalc();
+      });
+      $('#tipAmt').addEventListener('input', tipCalc);
+      $('#tipRate').addEventListener('input', e => {
+        const r = parseFloat(e.target.value.replace(/[^0-9.]/g, ''));
+        if (r > 0) { tip.rate = r; tipSave(); tipCalc(); }
+      });
+      $('#tipRate').value = tip.rate;
+    }
+    el.hidden = false;
+    tipCalc();
+    $('#tipAmt').focus();
+  }
+  function tipClose() {
+    const el = $('#tipSheet');
+    if (!el || el.hidden) return;
+    el.hidden = true;
+    if (tipFrom && document.contains(tipFrom)) tipFrom.focus();
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') tipClose(); });
 
   // 🍽 끼니 — 그날 아침·점심·저녁
   function mealHtml(day) {
@@ -1770,8 +2024,7 @@ const GOOGLE_MAP_ID = 'DEMO_MAP_ID';
    * 날짜 탭
    * ------------------------------------------------------------------ */
   function todayIdx() {
-    const n = new Date();
-    return DAYS.findIndex(d => d.y === n.getFullYear() && d.m === n.getMonth() + 1 && d.d === n.getDate());
+    return tripNow().idx;
   }
   function hashIdx() {
     const m = /^#d([1-7])$/.exec(location.hash);
@@ -1848,6 +2101,7 @@ const GOOGLE_MAP_ID = 'DEMO_MAP_ID';
     panel.style.cssText = colorVars(day);
     panel.setAttribute('aria-labelledby', `tab-${i}`);
     panel.innerHTML = `
+      ${nowHtml(i)}
       <header class="day-head">
         <p class="day-kicker"><b>Day ${i + 1}</b><span>${day.m}월 ${day.d}일 ${FULL_DOW[day.dow]}</span></p>
         <h2>${esc(day.title)}${day.badge ? `<em class="badge">${esc(day.badge)}</em>` : ''}</h2>
@@ -1858,6 +2112,7 @@ const GOOGLE_MAP_ID = 'DEMO_MAP_ID';
         </p>
         <div class="day-lines" id="dayLines" hidden></div>
       </header>
+      ${bringHtml(day)}
       <ol class="stops">${rowHtml}</ol>
       ${guideHtml(day)}
       ${mealHtml(day)}
@@ -1878,10 +2133,19 @@ const GOOGLE_MAP_ID = 'DEMO_MAP_ID';
         </ul>
       </details>`;
     panel.scrollTop = 0;
+    markNow(i);
     updateDayLines(day);
   }
 
-  panel.addEventListener('click', e => { if (e.target.closest('#offBtn')) saveOffline(); });
+  panel.addEventListener('click', e => {
+    if (e.target.closest('#offBtn')) { saveOffline(); return; }
+    const t = e.target.closest('[data-tip]');
+    if (t) { tipOpen(t); return; }
+    const g = e.target.closest('.now-go');
+    if (g) { selectDay(Number(g.dataset.go)); return; }
+    const c = e.target.closest('.bring-chip');
+    if (c) toggleBring(c);
+  });
   panel.addEventListener('click', e => {
     const ls = e.target.closest('.leg-sum');
     if (ls) { toggleLeg(Number(ls.dataset.leg)); return; }
