@@ -858,6 +858,10 @@
   .film-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 12.5px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
   .film-list li { position: relative; padding-left: 12px; }
   .film-list li::before { content: ""; position: absolute; left: 1px; top: .62em; width: 5px; height: 5px; border-radius: 50%; background: var(--ct, var(--c)); }
+  .guide-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 12.5px; line-height: 1.5; color: var(--muted); word-break: keep-all; counter-reset: g; }
+  .guide-list li { position: relative; padding-left: 25px; counter-increment: g; }
+  .guide-list li::before { content: counter(g); position: absolute; left: 0; top: 1px; width: 17px; height: 17px; border-radius: 50%; background: var(--ct, var(--c)); color: var(--surface, #fff); font: 700 10.5px/17px var(--f-body); text-align: center; }
+  .guide-list b { display: block; color: var(--ink); font-weight: 700; }
   /* 산책 길 (먹거리 핀과 구분) */
   .near-walk { border-color: rgba(13, 148, 136, .45); }
   .near-walk .near-head { color: #0f9e8e; }
@@ -960,13 +964,20 @@ const GOOGLE_MAP_ID = 'DEMO_MAP_ID';
       to: { id: 'woodside', label: '우드사이드 숙소 체크인', tag: '체크인' },
       stops: [
         { t: '09:00', name: 'JFK 공항 도착', memo: '✈️ 인천 08:40 출발 → JFK 09:00 도착 · 입국 수속 ~1.5시간', short: 'JFK', airport: true, lat: 40.6413, lng: -73.7781 },
-        { t: '11:15', name: '우드사이드 숙소 (짐 보관)', memo: '🚆 AirTrain($8.75, 카드 태그) → 자메이카역 → LIRR → 우드사이드역 · 약 45분 · LIRR 표는 TrainTime 앱 · 우드사이드에 서는 열차인지 확인', short: '우드사이드 숙소', home: 'woodside', lat: 40.7454, lng: -73.9030,
-          via: 'TRANSIT', legNote: 'AirTrain → 자메이카역 → LIRR → 우드사이드 (약 45분)' },
+        { t: '11:15', name: '우드사이드 숙소 (짐 보관)', memo: '🚆 AirTrain → 자메이카역 → LIRR → 우드사이드역 · 표는 두 개 따로 (AirTrain $8.75 + LIRR $5.25, 1인 약 $14) · 50분~1시간 · 순서는 아래 🚆 칸', short: '우드사이드 숙소', home: 'woodside', lat: 40.7454, lng: -73.9030,
+          via: 'TRANSIT', legNote: 'AirTrain (자메이카역 나갈 때 카드 태그 $8.75) → LIRR (앱 표 $5.25 · 우드사이드 정차 열차) · 50분~1시간' },
         { t: '12:30', name: '브라이언트파크 · 뉴욕공립도서관', memo: '연말 트리 · 마켓 · 점심은 윈터빌리지 노점에서', short: '브라이언트파크', lat: 40.7536, lng: -73.9832 },
         { t: '14:00', name: 'MoMA 한국어 도슨트', memo: '현대미술, ~16:30', short: 'MoMA', lat: 40.7614, lng: -73.9776 },
         { t: '17:15', name: 'BCD Tofu House (저녁)', memo: '🍲 코리아타운 32가 · 순두부 · 긴 비행 뒤 첫 저녁으로 편하게 · MSG 도보 5분', short: 'BCD', lat: 40.7475, lng: -73.9861 },
         { t: '19:00', name: '닉스 경기 @ MSG', memo: '농구 직관 · 보안 검색 줄 있으니 18:15까지 도착 · 가방 X · 실제 시작 시간은 티켓 확인', short: 'MSG', lat: 40.7505, lng: -73.9934 },
       ],
+      guide: { head: '🚆 JFK → 우드사이드', note: '표는 두 개 따로 · 1인 약 $14', steps: [
+        ['AirTrain 타기 (무료)', '짐 찾고 "AirTrain" 표지판 따라가기 · 탈 때는 돈 안 내요 · ⚠️ "Jamaica Station" 행을 타세요 (Howard Beach 행은 반대쪽)'],
+        ['자메이카역에서 나가기 ($8.75)', '개찰구를 나갈 때 컨택리스 카드나 폰(애플페이) 태그 · 한 사람당 카드 하나씩 (같은 카드로 두 번 찍으면 막힐 수 있어요)'],
+        ['LIRR 표 사기 ($5.25)', '"LIRR" 표지판 따라 바로 연결 · TrainTime 앱이나 매표기에서 Jamaica → Woodside 편도 (CityTicket, 일요일 오프피크) · LIRR은 카드 태그로 못 타요'],
+        ['열차 고르기', 'Penn Station·Grand Central 방면 중 정차역에 Woodside가 있는 열차 · ⚠️ Atlantic Terminal(브루클린) 방면은 우드사이드에 안 가요 · 승강장에서 앱 표 Activate 후 탑승 (타고 나서 하면 벌금)'],
+        ['우드사이드역 → 숙소', '개찰구 없이 그냥 나가면 돼요 (표는 열차 안에서 차장이 검사) · 숙소까지 도보'],
+      ] },
       meals: [
         ['아침', '기내식'],
         ['점심', '브라이언트파크 윈터빌리지 노점 (12:30) · 대안: 할랄 가이즈 (MoMA 1블록)'],
@@ -1215,6 +1226,13 @@ const GOOGLE_MAP_ID = 'DEMO_MAP_ID';
     if (eats.length) out += `<div class="near-note"><p class="near-head">👀 보이면 먹기 <em>동선과 무관 · 지도엔 점선 핀</em></p><ul class="near-list">${eats.map(row).join('')}</ul></div>`;
     if (walks.length) out += `<div class="near-note near-walk"><p class="near-head">🚶 걸어볼 길 <em>동선 근처 · 지도엔 점선 핀</em></p><ul class="near-list">${walks.map(row).join('')}</ul></div>`;
     return out;
+  }
+
+  // 🚆 가는 법 — 단계별 안내 (예: 공항 → 숙소)
+  function guideHtml(day) {
+    const g = day.guide;
+    if (!g) return '';
+    return `<div class="film-note guide-note"><p class="near-head">${esc(g.head)}${g.note ? ` <em>${esc(g.note)}</em>` : ''}</p><ol class="guide-list">${g.steps.map(([k, v]) => `<li><b>${esc(k)}</b>${esc(v)}</li>`).join('')}</ol></div>`;
   }
 
   // 🍽 끼니 — 그날 아침·점심·저녁
@@ -1752,6 +1770,7 @@ const GOOGLE_MAP_ID = 'DEMO_MAP_ID';
         <div class="day-lines" id="dayLines" hidden></div>
       </header>
       <ol class="stops">${rowHtml}</ol>
+      ${guideHtml(day)}
       ${mealHtml(day)}
       ${filmHtml(day)}
       ${nearbyHtml(day)}
