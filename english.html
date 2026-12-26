@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1f3a5f" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#13243b" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="뉴욕 동선">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>여행 영어 · 뉴욕 여행</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+  :root {
+    --band: #1f3a5f;
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --surface-2: #e8edf3;
+    --ink: #13213a;
+    --muted: #5b697d;
+    --line: #d8dfe8;
+    --accent: #1f6fb2;
+    --hear: #f3efe4;
+    --hear-ink: #6b5a2e;
+    --shadow: 0 1px 2px rgba(15, 30, 55, .06), 0 6px 20px rgba(15, 30, 55, .09);
+    --f-head: "Space Grotesk", "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+    --f-body: "Inter", "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --band: #13243b;
+      --bg: #0c1420;
+      --surface: #152234;
+      --surface-2: #1b2b40;
+      --ink: #e6ecf4;
+      --muted: #95a5ba;
+      --line: #27394f;
+      --accent: #7cb8ec;
+      --hear: #2a2618;
+      --hear-ink: #d9c58f;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .35);
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  * { min-width: 0; }
+  html { scroll-padding-top: 12px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 15.5px/1.55 var(--f-body);
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+    overflow-x: clip;
+  }
+  .in { max-width: 720px; margin: 0 auto; }
+  .gut {
+    padding-left: max(16px, 4vw, env(safe-area-inset-left));
+    padding-right: max(16px, 4vw, env(safe-area-inset-right));
+  }
+
+  /* 헤더 (지도·체크리스트와 같은 밤하늘 띠) */
+  .masthead {
+    position: relative;
+    overflow: hidden;
+    padding-top: calc(env(safe-area-inset-top) + 18px);
+    padding-bottom: 20px;
+    background: var(--band);
+    color: #fff;
+  }
+  .masthead::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(rgba(255, 255, 255, .18) 1px, transparent 1.6px),
+      radial-gradient(rgba(255, 255, 255, .09) 1px, transparent 1.6px);
+    background-size: 22px 22px, 13px 13px;
+    background-position: 0 0, 7px 9px;
+    -webkit-mask-image: linear-gradient(100deg, transparent 35%, #000 95%);
+    mask-image: linear-gradient(100deg, transparent 35%, #000 95%);
+  }
+  .masthead > * { position: relative; }
+  .nav { display: flex; gap: 8px; flex-wrap: wrap; }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 34px;
+    padding: 0 12px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, .12);
+    color: #fff;
+    text-decoration: none;
+    font: 600 13px/1 var(--f-body);
+  }
+  .back:hover { background: rgba(255, 255, 255, .2); }
+  .back:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .masthead h1 { margin: 14px 0 4px; font: 700 clamp(30px, 7vw, 40px)/1.05 var(--f-head); letter-spacing: -.02em; }
+  .sub { margin: 0; font-size: 13.5px; color: rgba(255, 255, 255, .75); }
+
+  /* 장면 바로가기 */
+  .jump { display: flex; gap: 6px; overflow-x: auto; padding-block: 10px; scrollbar-width: none; border-bottom: 1px solid var(--line); }
+  .jump::-webkit-scrollbar { display: none; }
+  .jump a {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    background: var(--surface);
+    color: var(--ink);
+    text-decoration: none;
+    font: 600 13px/1 var(--f-body);
+  }
+  .jump a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  main { padding-block: 16px calc(env(safe-area-inset-bottom) + 32px); }
+  .card { background: var(--surface); border-radius: 16px; box-shadow: var(--shadow); padding: 16px clamp(14px, 4vw, 20px) 18px; }
+  h2 { display: flex; align-items: baseline; gap: 8px; margin: 0 0 4px; font: 700 18px/1.3 var(--f-body); }
+  h2 em { margin-left: auto; font: 600 12.5px/1.3 var(--f-head); font-style: normal; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .note { margin: 0 0 10px; font-size: 13px; line-height: 1.55; color: var(--muted); }
+  .tip { margin: 10px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--surface-2); font-size: 13px; line-height: 1.55; }
+
+  /* 문장 */
+  .phr { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .say {
+    display: grid;
+    gap: 1px;
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: none;
+    color: inherit;
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+  }
+  .say:hover { background: var(--surface-2); }
+  .say:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .say b { font: 600 15.5px/1.35 var(--f-body); }
+  .say small { font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+  .say .x { color: var(--accent); }
+
+  /* 들리는 말 → 대답 */
+  .qa { display: grid; gap: 4px; }
+  .hear { padding: 8px 12px; border-radius: 10px; background: var(--hear); color: var(--hear-ink); font-size: 13px; line-height: 1.45; }
+  .hear b { display: block; color: var(--ink); font: 600 14.5px/1.35 var(--f-body); }
+  .hear span::before { content: "🗣 들리는 말 · "; font-weight: 600; }
+  .qa .say { margin-left: 14px; width: calc(100% - 14px); border-left: 3px solid var(--accent); }
+
+  /* 하지 말기 */
+  .dont { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 14px; }
+  .dont li { display: grid; gap: 2px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; }
+  .dont s { color: var(--muted); }
+  .dont b { font-weight: 600; }
+  .dont small { font-size: 12.5px; color: var(--muted); }
+
+  .list { display: grid; gap: 14px; }
+
+  /* 크게 보여주기 (기사·직원에게) */
+  .show {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 18px;
+    padding: calc(env(safe-area-inset-top) + 24px) max(22px, env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 24px) max(22px, env(safe-area-inset-left));
+    background: #fff;
+    color: #0b1424;
+  }
+  .show[hidden] { display: none; }
+  .show .big { margin: 0; font: 700 clamp(30px, 8.5vw, 56px)/1.18 var(--f-body); letter-spacing: -.01em; word-break: normal; overflow-wrap: anywhere; }
+  .show .small { margin: 14px 0 0; font-size: 17px; color: #4a5668; }
+  .show button { align-self: flex-start; min-height: 46px; padding: 0 22px; border: 0; border-radius: 99px; background: #1f3a5f; color: #fff; font: 600 15px/1 var(--f-body); cursor: pointer; }
+  footer { margin-top: 16px; color: var(--muted); font-size: 12.5px; }
+  footer p { margin: 0 0 4px; }
+</style>
+</head>
+<body>
+<header class="masthead gut">
+  <div class="in">
+    <nav class="nav" aria-label="다른 페이지">
+      <a class="back" href="index.html">← 동선 지도</a>
+      <a class="back" href="checklist.html">체크리스트</a>
+      <a class="back" href="sos.html" style="background:#c0392b">비상시</a>
+    </nav>
+    <h1>여행 영어</h1>
+    <p class="sub">일정 순서대로 · 문장을 누르면 크게 보여요 (직원에게 그대로 보여줘도 돼요) · 인터넷이 없어도 열려요</p>
+  </div>
+</header>
+
+<nav class="jump gut" id="jump" aria-label="장면 바로가기"></nav>
+
+<main class="gut">
+  <div class="in">
+    <div class="list" id="list"></div>
+    <footer>
+      <p>[이름]은 예약한 이름으로 바꿔서 말하세요.</p>
+      <p>참고: 『워홀영어족보 끝장판』 (코햄·앨리)</p>
+    </footer>
+  </div>
+</main>
+
+<div class="show" id="show" hidden role="dialog" aria-modal="true" aria-label="크게 보기">
+  <div id="showBody"></div>
+  <button type="button" id="showClose">닫기</button>
+</div>
+
+<script>
+(() => {
+  // 장면별 문장
+  // ['영어', '한국어'] = 내가 할 말 (누르면 크게)
+  // { h: '들리는 말', hk: '뜻', a: '대답', ak: '뜻' } = 직원·심사관이 묻는 말 → 대답
+  const S = [
+    { id: 'any', e: '🔑', name: '어디서나', note: '못 알아들었을 땐 알아들은 척하지 말고 다시 물어보세요. 외국인인 걸 알아서 다들 천천히 다시 말해줘요.', items: [
+      ['Excuse me.', '저기요 · 실례합니다 (말 걸 때, 지나갈 때)'],
+      ['Sorry, could you say that again?', '죄송한데 다시 말해 주실래요?'],
+      ['Could you speak a little slower?', '조금만 천천히 말해 주실래요?'],
+      ['What does "~" mean?', '"~"가 무슨 뜻이에요?'],
+      ['Sorry, I don\'t get it.', '죄송해요, 이해가 안 돼요'],
+      ['Hmm, let me think.', '음, 잠깐만요 (생각할 시간 벌기)'],
+      ['Can I ask a quick question?', '잠깐 뭐 좀 물어봐도 돼요?'],
+      ['Could you take a picture of us?', '사진 좀 찍어 주실래요?'],
+      ['Thank you so much!', '정말 고마워요!'],
+      ['No worries.', '괜찮아요 (사과 받을 때)'],
+    ]},
+    { id: 'plane', e: '✈️', name: '비행기', day: '12/27 · 1/2', items: [
+      { h: 'We have chicken or beef.', hk: '치킨이랑 소고기 있어요', a: 'Chicken, please.', ak: '치킨 주세요' },
+      ['Can I get some water when you get a chance?', '시간 되실 때 물 좀 주시겠어요?'],
+      ['My headphones aren\'t working.', '헤드폰이 안 돼요'],
+      ['Excuse me, can I get by?', '실례해요, 좀 지나갈게요 (창가·가운데 자리에서)'],
+    ]},
+    { id: 'film', e: '🎞', name: '공항 검색대 · 필름', day: '12/27 인천 · 1/2 JFK', note: '필름은 투명 지퍼백 하나에 모아서 바구니에 넣기 전에 건네주세요.', items: [
+      ['Hand check for film, please.', '필름은 손으로 검사해 주세요'],
+      ['It\'s film. Please don\'t put it through the X-ray.', '필름이에요. 엑스레이에 넣지 말아 주세요'],
+      { h: 'Is this a camera?', hk: '이거 카메라예요?', a: 'Yes, it\'s a film camera. There\'s film inside.', ak: '네, 필름 카메라예요. 안에 필름이 들어 있어요' },
+    ]},
+    { id: 'entry', e: '🛂', name: '입국 심사', day: '12/27 JFK', note: '심사관이 안 웃어도 밝게, 짧게. 숙소 이름과 출국 날짜는 바로 말할 수 있게 준비하세요.', items: [
+      { h: 'Passport, please.', hk: '여권 주세요', a: 'Here you go.', ak: '여기요' },
+      { h: 'What\'s the purpose of your visit?', hk: '방문 목적이 뭐예요?', a: 'I\'m here for vacation. It\'s my first time in New York!', ak: '휴가로 왔어요. 뉴욕은 처음이에요!' },
+      { h: 'How long are you staying?', hk: '얼마나 있어요?', a: 'Six nights. I leave on January 2nd.', ak: '6박이요. 1월 2일에 떠나요' },
+      { h: 'Where are you staying?', hk: '어디서 지내요?', a: 'In Woodside, Queens, and then at the Vista LIC Hotel.', ak: '퀸즈 우드사이드, 그다음 비스타 LIC 호텔이요' },
+      { h: 'What are your plans here?', hk: '여기서 뭐 할 거예요?', a: 'Museums, a Knicks game, and the ball drop in Times Square.', ak: '미술관, 닉스 경기, 타임스스퀘어 볼드랍이요' },
+      { h: 'What do you do?', hk: '무슨 일 해요?', a: 'I work at ~. / I\'m a ~.', ak: '~에서 일해요 / ~예요 (쉬는 중이면 I\'m taking a break.)' },
+      { h: 'Do you have a return ticket?', hk: '돌아가는 표 있어요?', a: 'Yes. I leave on January 2nd.', ak: '네, 1월 2일에 떠나요' },
+      { h: 'Anything to declare? Any food?', hk: '신고할 것 있어요? 음식은요?', a: 'No, I don\'t.', ak: '없어요 (과자 정도면 Just some snacks.)' },
+    ], tip: '"No plans", "I don\'t know"는 하지 마세요. 계획이 없어 보이면 질문이 길어져요.' },
+    { id: 'bag', e: '🧳', name: '짐이 안 나오면', day: '12/27 JFK', note: '근처 직원에게 첫 문장만 말하면 그다음은 안내해 줘요.', items: [
+      ['My baggage hasn\'t arrived.', '제 짐이 안 나왔어요'],
+      ['Can I get a reference number?', '접수 번호 받을 수 있어요?'],
+      ['Who should I contact?', '누구한테 연락하면 돼요?'],
+      ['Can you email me when you find it?', '찾으면 이메일 주실 수 있어요?'],
+    ]},
+    { id: 'train', e: '🚆', name: '지하철 · 기차', day: '12/27 AirTrain·LIRR · 매일', items: [
+      ['Hi, I\'m a little confused. I\'m trying to get to Woodside.', '좀 헷갈려서요. 우드사이드에 가려고 해요'],
+      ['Is this train going to Jamaica Station?', '이거 자메이카역 가는 거 맞아요?'],
+      ['Does this train stop at Woodside?', '이 열차 우드사이드에 서요?'],
+      ['Which way to the LIRR?', 'LIRR은 어느 쪽이에요?'],
+      ['How many stops is it?', '몇 정거장이에요?'],
+      ['Is this the uptown train?', '이거 업타운(북쪽) 가는 거 맞아요? (반대는 downtown)'],
+      ['We need to get off at the next stop.', '다음 역에서 내려야 해 (동행에게)'],
+      { h: 'Stand clear of the closing doors, please.', hk: '문 닫혀요, 물러서세요' },
+      { h: 'This is a Manhattan-bound 7 express train.', hk: '맨해튼 방면 7호선 급행이에요 (local = 모든 역 정차 · express = 큰 역만)' },
+      { h: 'The next stop is ~.', hk: '다음 역은 ~예요' },
+      { h: 'Due to a service change, there is no ~ service.', hk: '운행 변경으로 ~노선이 안 다녀요 (12/28 폭풍 때 나올 수 있어요 · 구글맵 다시 확인)' },
+    ]},
+    { id: 'way', e: '🧭', name: '길 묻기', day: '매일', items: [
+      ['Excuse me, how do I get to ~?', '실례해요, ~에 어떻게 가요?'],
+      ['Is it within walking distance?', '걸어서 갈 수 있는 거리예요?'],
+      ['Which way is ~?', '~는 어느 쪽이에요?'],
+      ['Where\'s the nearest subway station?', '가장 가까운 지하철역이 어디예요?'],
+      { h: 'Go straight two blocks and make a right.', hk: '두 블록 직진해서 오른쪽으로 꺾어요 (make a left = 왼쪽 · across the street = 길 건너 · on the corner = 모퉁이)' },
+    ]},
+    { id: 'hotel', e: '🏨', name: '숙소', day: '12/27 우드사이드 · 12/30 비스타 LIC', items: [
+      { h: 'Are you checking in today?', hk: '오늘 체크인하세요?', a: 'Yes, it should be under [이름].', ak: '네, [이름]으로 예약돼 있을 거예요' },
+      ['Can we leave our bags here until check-in?', '체크인 전까지 짐 맡길 수 있어요?'],
+      ['Is early check-in available?', '일찍 체크인할 수 있어요?'],
+      ['What\'s the Wi-Fi password?', '와이파이 비밀번호가 뭐예요?'],
+      ['What time is check-out, again?', '체크아웃이 몇 시라고 하셨죠?'],
+      ['Could we get some extra towels?', '수건 좀 더 받을 수 있어요?'],
+      ['We\'re leaving at 6 a.m. on January 2nd. Where should we leave the key?', '1월 2일 새벽 6시에 나가요. 키는 어디 두면 돼요?'],
+    ]},
+    { id: 'fix', e: '🔧', name: '숙소에 문제가 있으면', note: '프런트에 가서 첫 문장에 방 번호를 말하면 돼요: "Hi, I\'m in room ~."', items: [
+      ['The heat isn\'t working in our room.', '방에 난방이 안 돼요'],
+      ['There\'s no hot water.', '온수가 안 나와요'],
+      ['My key card isn\'t working.', '방 키가 안 돼요'],
+      ['Is there any chance we can switch rooms?', '혹시 방을 바꿀 수 있을까요?'],
+      { h: 'There\'s an extra charge for that.', hk: '그건 추가 요금이 있어요', a: 'Oh, I didn\'t expect that. I think I\'ll pass.', ak: '아, 몰랐어요. 그럼 안 할게요' },
+    ]},
+    { id: 'uber', e: '🚗', name: '우버 · 택시', day: '12/30 이사 · 1/2 공항', items: [
+      ['I\'m on my way down.', '지금 내려가요 (기사가 전화하면)'],
+      ['Hi, are you here for [이름]?', '[이름] 태우러 오신 거 맞죠?'],
+      ['JFK, Terminal ~, right?', 'JFK ~터미널 가는 거 맞죠?'],
+      ['Can you drop us off right here?', '바로 여기서 내려주세요'],
+      ['Right here is good.', '여기면 돼요'],
+      ['Do you take card?', '카드 돼요? (옐로캡)'],
+    ]},
+    { id: 'order', e: '☕', name: '카페 · 포장 주문', day: '베이글 · 커피 · Shake Shack', items: [
+      { h: 'For here or to go?', hk: '드시고 가세요, 가져가세요?', a: 'To go, please.', ak: '가져갈게요 (먹고 가면 For here.)' },
+      ['Can I just get a small coffee?', '작은 커피 하나 주세요'],
+      ['Can I get an everything bagel with scallion cream cheese, toasted?', '에브리띵 베이글에 파 크림치즈, 구워서 주세요 (Ess-a-Bagel)'],
+      ['I have a mobile order for [이름].', '[이름]으로 앱 주문했어요 (Shake Shack)'],
+      { h: 'You\'re all set.', hk: '다 됐어요 (결제·주문 끝)', a: 'Thank you!', ak: '고마워요!' },
+    ]},
+    { id: 'eat', e: '🍽', name: '식당', day: '매일', items: [
+      { h: 'Do you have a reservation?', hk: '예약하셨어요?', a: 'Yes, at 6:15 under [이름].', ak: '네, 6시 15분 [이름]으로요 (피터루거)' },
+      ['Table for two, please. We don\'t have a reservation.', '두 명이요. 예약은 안 했어요'],
+      ['How long is the wait?', '얼마나 기다려야 해요?'],
+      ['Can we have some more time?', '메뉴 좀 더 볼게요'],
+      ['What do you recommend?', '뭐가 맛있어요?'],
+      ['Just water for me, please.', '저는 그냥 물 주세요'],
+      ['Can I get the sauce on the side?', '소스는 따로 주세요'],
+      { h: 'How is everything? Can I take this plate?', hk: '음식 괜찮으세요? 접시 치워드릴까요?', a: 'I\'m still working on it.', ak: '아직 먹고 있어요' },
+      ['Can we get an extra plate?', '앞접시 하나 더 주세요'],
+      ['Can we get a to-go box?', '남은 거 포장해 주세요'],
+      ['Can we get the check, please?', '계산서 주세요'],
+      ['Can we split the bill? Just in half.', '나눠서 계산할게요. 반반이요'],
+      ['Excuse me, I didn\'t order this.', '저기요, 이거 안 시켰어요'],
+      ['We\'ve been waiting for a while. Can you check on our order?', '꽤 기다렸는데 주문 확인 좀 해 주실래요?'],
+      ['I think I got charged for the wrong thing.', '안 먹은 게 계산된 것 같아요'],
+      ['Where\'s the restroom?', '화장실 어디예요?'],
+    ], tip: '팁은 보통 18~20%예요. 카드 단말기에서 %를 고르거나, 영수증 Tip 칸에 금액을 쓰면 돼요. 카운터에서 주문하는 곳(베이글·커피)은 팁 화면이 나와도 안 눌러도 괜찮아요.' },
+    { id: 'menu', e: '🥩', name: '일정 속 식당별 주문', day: '날짜순', note: '메뉴 이름은 메뉴판을 손가락으로 가리키며 "Can I get this one?"이라고 해도 돼요.', items: [
+      ['Can I get the soondubu, medium spicy? Does it come with rice?', '순두부 중간 맵기로 주세요. 밥 같이 나와요? (12/27 BCD · 맵기는 mild·medium·spicy)'],
+      ['Can I get a bacon, egg and cheese on a roll?', '베이컨·달걀·치즈 롤 샌드위치 주세요 (뉴욕 아침 기본 · 12/29 베이글집 · 12/31 City Acres)'],
+      ['We\'ll have these, please.', '이거 주세요 (12/29 Nom Wah · 종이 주문지에 체크해서 건네도 돼요 · 현금)'],
+      ['Can I get a slice of the burrata?', '부라타 피자 한 조각 주세요 (12/29 L\'industrie)'],
+      { h: 'How would you like your steak?', hk: '스테이크 굽기는요?', a: 'Steak for two, medium rare, please.', ak: '2인 스테이크, 미디엄 레어로요 (12/29 피터루거 · rare·medium·well done)' },
+      ['We\'ll pay in cash.', '현금으로 낼게요 (피터루거는 해외 카드 X)'],
+      ['Can I get a lobster roll?', '랍스터롤 하나 주세요 (12/30 첼시마켓)'],
+      ['Pastrami on rye, please.', '파스트라미 호밀빵 샌드위치 주세요 (12/30 카츠)'],
+      { h: 'How do you like your eggs?', hk: '달걀은 어떻게 해 드릴까요?', a: 'Scrambled, please. / Sunny side up, please.', ak: '스크램블로요 / 반숙 프라이로요 (1/1 Court Square Diner)' },
+    ], tip: '카츠는 입구에서 받은 종이 티켓을 끝까지 들고 있어야 해요 (잃어버리면 $50). 고기 써는 직원에게 $1~2 팁을 주면 시식 한 점을 더 주기도 해요.' },
+    { id: 'pay', e: '💳', name: '결제', day: '매일', items: [
+      ['Can I pay with Apple Pay? / Do you take card?', '애플페이 돼요? / 카드 돼요?'],
+      { h: 'Debit or credit?', hk: '체크카드예요, 신용카드예요?', a: 'Credit, please.', ak: '신용카드요' },
+      { h: 'Sorry, your card was declined.', hk: '카드가 거절됐어요', a: 'Oh, can I try another card?', ak: '다른 카드로 해 볼게요' },
+      { h: 'Would you like a receipt?', hk: '영수증 드릴까요?', a: 'No, I\'m good. / Yes, please.', ak: '괜찮아요 / 네, 주세요' },
+      ['Can I quickly go get something?', '잠깐 뭐 하나 빨리 가져와도 돼요? (계산대에서)'],
+    ], tip: '카드가 거절되면 해외 결제 차단이나 카드 앱 알림을 먼저 확인하세요. 카드는 2장 이상 나눠서 들고 다니세요.' },
+    { id: 'bar', e: '🍺', name: '바 · McSorley\'s', day: '12/30', note: '맥주는 light·dark 두 가지뿐이고, 한 번 시키면 작은 잔 두 잔이 나와요. 현금만, 여권 필수.', items: [
+      { h: 'Can I see your ID?', hk: '신분증 보여주세요', a: 'Here you go.', ak: '여기요 (여권)' },
+      ['Two lights, please.', '라이트 두 잔이요'],
+      ['One light, one dark, please.', '라이트 하나, 다크 하나요'],
+      ['Can I get another round?', '한 잔씩 더 주세요'],
+    ]},
+    { id: 'ticket', e: '🎟', name: '입장 · 공연 · 전망대', day: 'MoMA·MSG·메트·시카고·써밋·탑오브더록', items: [
+      ['We have a Korean docent tour at 2 p.m.', '오후 2시 한국어 도슨트 예약했어요 (메트는 10:30 a.m.)'],
+      ['I have a ticket for 10:30.', '10시 반 표 있어요 (써밋) · 탑오브더록은 3:30'],
+      ['Is this bag okay?', '이 가방 괜찮아요? (MSG·전망대)'],
+      ['Where is section 2XX?', '2XX 구역이 어디예요? (MSG)'],
+      ['Where\'s the coat check?', '외투 맡기는 곳 어디예요?'],
+      ['Can you hold the door?', '문 좀 잡아 주세요 (엘리베이터)'],
+      ['Going up?', '올라가요? (엘리베이터)'],
+    ]},
+    { id: 'ferry', e: '⛴', name: '페리', day: '12/29', items: [
+      ['Is this the ferry to Staten Island?', '이거 스태튼아일랜드 가는 페리 맞아요?'],
+      ['Do we have to get off here?', '여기서 내려야 해요? (도착하면 다 내렸다 다시 타요)'],
+    ]},
+    { id: 'shop', e: '🛍', name: '쇼핑 · 마트', day: '12/30 Trader Joe\'s · 1/1 소호', note: '계산대에서 여러 가지를 물어보는데, 대부분 "No, thanks."면 돼요.', items: [
+      { h: 'Are you finding everything okay?', hk: '잘 찾고 계세요?', a: 'I\'m just looking, thanks.', ak: '그냥 보는 중이에요' },
+      ['Do you have this in a medium?', '이거 M 사이즈 있어요?'],
+      ['Can I try this on?', '입어 봐도 돼요?'],
+      ['I\'ll pass on this one.', '이건 안 할게요'],
+      { h: 'Are you part of our loyalty program?', hk: '멤버십 있으세요?', a: 'No, I\'m not.', ak: '아니요' },
+      { h: 'Would you like to round up for charity?', hk: '잔돈 올려서 기부하실래요?', a: 'No, thanks.', ak: '괜찮아요' },
+      { h: 'Do you need a bag?', hk: '봉투 필요하세요?', a: 'No, I brought my own bag.', ak: '아뇨, 장바구니 가져왔어요' },
+      ['Can I get a receipt?', '영수증 주세요'],
+    ]},
+    { id: 'nye', e: '🎆', name: '볼드랍', day: '12/31', note: '한 번 나가면 다시 못 들어와요. 경찰(NYPD)에게 물어보면 제일 정확해요.', items: [
+      ['Which way is the entrance?', '입구가 어느 쪽이에요?'],
+      ['Can I get in from here?', '여기로 들어갈 수 있어요?'],
+      ['Is there a restroom nearby?', '근처에 화장실 있어요?'],
+      ['Where\'s the exit?', '나가는 길이 어디예요?'],
+      ['Happy New Year!', '새해 복 많이 받으세요!'],
+    ]},
+    { id: 'drug', e: '💊', name: '약국 (CVS·Walgreens)', note: '감기약은 대부분 처방 없이 진열대에서 골라요. DayQuil은 낮용, NyQuil은 밤용(졸려요). 많이 아프면 비상시 페이지의 Urgent Care로.', items: [
+      ['I have a sore throat and a runny nose. Do you have anything for that?', '목이 아프고 콧물이 나요. 먹을 만한 약 있어요?'],
+      ['I have a bad headache. / I have a fever.', '두통이 심해요 / 열이 나요'],
+      ['I have a cough. / I have chills.', '기침이 나요 / 오한이 나요'],
+      ['I have an upset stomach.', '속이 안 좋아요 (체했을 때)'],
+      ['Where can I find cold medicine?', '감기약은 어디 있어요?'],
+      ['How many should I take?', '몇 알 먹어야 해요?'],
+      ['Does this make you drowsy?', '이거 먹으면 졸려요?'],
+    ]},
+    { id: 'talk', e: '💬', name: '스몰톡', day: '줄 설 때 · 옆자리', items: [
+      { h: 'How are you?', hk: '안녕하세요 (인사)', a: 'Good, thanks! How are you?', ak: '좋아요, 그쪽은요?' },
+      { h: 'Where are you from?', hk: '어디서 왔어요?', a: 'I\'m from Korea. It\'s my first time in New York!', ak: '한국이요. 뉴욕은 처음이에요!' },
+      ['It\'s freezing today, huh?', '오늘 진짜 춥다, 그렇죠?'],
+      ['I love your jacket. Where did you get it?', '재킷 예쁘네요. 어디서 샀어요?'],
+      ['Really? That\'s so cool!', '진짜요? 멋지다!'],
+      ['Have a good one!', '좋은 하루 보내세요! (헤어질 때)'],
+    ]},
+  ];
+  const DONT = [
+    ['So cheap!', 'So affordable!', '가게에서 cheap은 "싸구려"처럼 들릴 수 있어요'],
+    ['How to say ~?', 'How do I say ~?', '"~는 영어로 뭐라고 해요?"'],
+    ['Can I ask a simple question?', 'Can I ask a quick question?', '"간단한 질문"은 quick question'],
+    ['I don\'t know. / No plans.', 'I\'m going to ~.', '입국 심사에선 계획을 구체적으로'],
+  ];
+
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const sayBtn = (en, ko) => `<button type="button" class="say" data-en="${esc(en)}" data-ko="${esc(ko)}"><b>${esc(en)}</b><small>${esc(ko)}</small></button>`;
+
+  $('#jump').innerHTML = [...S.map(s => `<a href="#s-${s.id}">${s.e} ${esc(s.name.split(' · ')[0])}</a>`), '<a href="#s-dont">🚫 하지 말기</a>'].join('');
+  $('#list').innerHTML = S.map(s => `<section class="card" id="s-${s.id}" aria-labelledby="h-${s.id}">
+      <h2 id="h-${s.id}">${s.e} ${esc(s.name)}${s.day ? `<em>${esc(s.day)}</em>` : ''}</h2>
+      ${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}
+      <ul class="phr">${s.items.map(it => Array.isArray(it)
+        ? `<li>${sayBtn(it[0], it[1])}</li>`
+        : `<li class="qa"><div class="hear"><b>${esc(it.h)}</b><span>${esc(it.hk)}</span></div>${it.a ? sayBtn(it.a, it.ak) : ''}</li>`).join('')}</ul>
+      ${s.tip ? `<p class="tip">💡 ${esc(s.tip)}</p>` : ''}
+    </section>`).join('') + `<section class="card" id="s-dont" aria-labelledby="h-dont">
+      <h2 id="h-dont">🚫 이렇게 말하지 않기</h2>
+      <p class="note">틀린 건 아닌데 어색하거나 무례하게 들릴 수 있는 말</p>
+      <ul class="dont">${DONT.map(([x, o, d]) => `<li><span><s>${esc(x)}</s> → <b>${esc(o)}</b></span><small>${esc(d)}</small></li>`).join('')}</ul>
+    </section>`;
+
+  // 크게 보여주기
+  const show = $('#show');
+  let lastBtn = null;
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.say');
+    if (!b) return;
+    $('#showBody').innerHTML = `<p class="big">${esc(b.dataset.en)}</p><p class="small">${esc(b.dataset.ko)}</p>`;
+    lastBtn = b;
+    show.hidden = false;
+    $('#showClose').focus();
+  });
+  const closeShow = () => { show.hidden = true; if (lastBtn) lastBtn.focus(); };
+  $('#showClose').addEventListener('click', closeShow);
+  show.addEventListener('click', e => { if (e.target === show) closeShow(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !show.hidden) closeShow(); });
+})();
+</script>
+<script>
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
+</script>
+</body>
+</html>

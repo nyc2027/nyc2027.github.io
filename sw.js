@@ -2,9 +2,9 @@
 // 페이지는 항상 인터넷에서 새로 받아오고(최신 일정), 신호가 없거나 4초 넘게 느리면 저장해 둔 걸 보여줍니다.
 // 글꼴(Google Fonts)은 한 번 받으면 저장해 두고 씁니다. Google 지도는 저장하지 않아요 (오프라인이면 간이 지도로 바뀜).
 // 지하철 경로는 페이지의 "오프라인 저장" 버튼이 localStorage에 따로 저장합니다.
-const CACHE = 'nyc-trip-v2';
+const CACHE = 'nyc-trip-v3';
 const FONTS = 'nyc-trip-fonts-v1';
-const FILES = ['./', 'index.html', 'checklist.html', 'sos.html', 'manifest.webmanifest',
+const FILES = ['./', 'index.html', 'checklist.html', 'sos.html', 'english.html', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
